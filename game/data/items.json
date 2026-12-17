@@ -1,0 +1,22 @@
+{
+  "_provenance": {
+    "source": "System Reference Document 3.5 (Open Game Content), Magic Items",
+    "license_key": "srd35",
+    "verified": false,
+    "note": "Only the slice's fixed kits and signature choices. Each item occupies a body slot; two items may not share a slot (rings have two)."
+  },
+  "slot_capacity": { "head": 1, "eyes": 1, "throat": 1, "shoulders": 1, "torso": 1, "body": 1, "waist": 1, "arms": 1, "hands": 1, "feet": 1, "ring": 2 },
+  "items": {
+    "belt_of_giant_strength_4": { "name": "Belt of Giant Strength +4", "slot": "waist", "effects": { "ability": { "str": 4 } } },
+    "gloves_of_dexterity_4": { "name": "Gloves of Dexterity +4", "slot": "hands", "effects": { "ability": { "dex": 4 } } },
+    "headband_of_intellect_4": { "name": "Headband of Intellect +4", "slot": "head", "effects": { "ability": { "int": 4 } } },
+    "periapt_of_wisdom_2": { "name": "Periapt of Wisdom +2", "slot": "throat", "effects": { "ability": { "wis": 2 } } },
+    "amulet_of_health_2": { "name": "Amulet of Health +2", "slot": "throat", "effects": { "ability": { "con": 2 } } },
+    "amulet_of_natural_armor_2": { "name": "Amulet of Natural Armor +2", "slot": "throat", "effects": { "ac": { "natural": 2 } } },
+    "ring_of_protection_1": { "name": "Ring of Protection +1", "slot": "ring", "effects": { "ac": { "deflection": 1 } } },
+    "ring_of_protection_2": { "name": "Ring of Protection +2", "slot": "ring", "effects": { "ac": { "deflection": 2 } } },
+    "cloak_of_resistance_2": { "name": "Cloak of Resistance +2", "slot": "shoulders", "effects": { "saves": { "all": 2 } } },
+    "bracers_of_armor_2": { "name": "Bracers of Armor +2", "slot": "arms", "effects": { "ac": { "armor": 2 } } },
+    "boots_of_elvenkind": { "name": "Boots of Elvenkind", "slot": "feet", "effects": { "skills": { "move_silently": 5 } } }
+  }
+}

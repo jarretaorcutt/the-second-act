@@ -1,0 +1,143 @@
+{
+  "_provenance": {"source": "Original campaign text (Product Identity); public-domain figures from Chambers (1895) and Bierce (1886, 1891).", "license_key": "original", "verified": true},
+  "title": "The Second Act",
+  "epigraph": {
+    "lines": [
+      "Along the shore the cloud waves break, / The twin suns sink behind the lake,",
+      "The shadows lengthen / In Carcosa.",
+      "Strange is the night where black stars rise, / And strange moons circle through the skies",
+      "But stranger still is / Lost Carcosa.",
+      "Songs that the Hyades shall sing, / Where flap the tatters of the King,",
+      "Must die unheard in / Dim Carcosa.",
+      "Song of my soul, my voice is dead; / Die thou, unsung, as tears unshed",
+      "Shall dry and die in / Lost Carcosa."
+    ],
+    "source": "Robert W. Chambers, The King in Yellow (1895)"
+  },
+  "prologue": [
+    "New York, November 1920. The Lethal Chamber has stood open on Washington Square since April. The King in Yellow has been printed, seized, burned and read for a quarter of a century, and never once performed. Its first act is harmless. Nobody speaks of the second.",
+    "On Saturday the old Arcady Theatre gives the play its premiere. Three tickets came by the evening post, in one envelope addressed in the hand of Mr. Wilde, the Repairer of Reputations, who has been dead since May.",
+    "The Warden guarded the play and never read it. The Archivist read one page of the second act. The Understudy walked out before it. Tonight all three of you are going in."
+  ],
+  "chapters": [
+    {
+      "id": "the_house",
+      "numeral": "I",
+      "title": "The House",
+      "place": "New York, 1920",
+      "card": [
+        "The Arcady in Great Jones Street was built in 1868 and has been dark since the fire of 1901. Tonight the gas is lit and the house is full: brokers, clerks, a minister from New Jersey, ladies in furs. The bill names no players and no author.",
+        "Your tickets were for Row Z. The Arcady has no Row Z, and by the time the ushers had done explaining this, the first act was over. Through the doors came Camilla's scream and the awful words, and then nothing at all.",
+        "Go down the aisle. Stop the players. Do not listen to the lines."
+      ],
+      "intro": "The performance has already begun. Somewhere in the second act, the audience stopped breathing.",
+      "reveal_text": "The black curtain-shape over the stage unfolds, and it is not cloth.",
+      "victory": [
+        "The players are down, and the curtain lies over the footlights like something drowned. The audience has not moved. Their programmes are in their laps; they do not breathe, and they are not dead. In the prompter's box lies the prompt book, the first act marked for every cue. The second act has been cut out with a razor. On the stub, in pencil: Third bell. Bleecker Street."
+      ],
+      "found": "The prompt book, its second act cut out"
+    },
+    {
+      "id": "the_repairer",
+      "numeral": "II",
+      "title": "Third Bell",
+      "place": "Bleecker Street, New York, 1920",
+      "card": [
+        "A second act, once begun, cannot be stopped. It can only be finished. Until it is, the house at the Arcady will sit and not breathe.",
+        "Mr. Wilde kept rooms three flights above Hawberk the armourer in Bleecker Street. He died there in May, his throat torn open by his own cat. His card is still nailed by the hall door: Mr. Wilde, Repairer of Reputations. Third Bell.",
+        "Old Hawberk is alone in the shop now. Since the summer, he says, people have climbed his stairs at night, and above his ceiling he hears a hammer like his own, and a bell."
+      ],
+      "intro": "The clients are waiting to be called. A bell rings once, then twice. They are waiting for the third.",
+      "reveal_text": "The time lock on the iron safe runs out. The door swings open, and what is inside speaks in all their voices.",
+      "victory": [
+        "The clients lie where they fell, and the thing from the safe has stopped talking. On the table is Mr. Wilde's ledger, kept up in his hand since he died. Near the end are three entries: your names, the old shame against each, and one note. To be repaired at the second act. Retainer paid. The last entry is a church on Washington Square, bought in October. The watchman keeps the Sign."
+      ],
+      "found": "Mr. Wilde's ledger, open at your three names"
+    },
+    {
+      "id": "the_churchyard",
+      "numeral": "III",
+      "title": "The Watchman",
+      "place": "Washington Square, New York, 1920",
+      "card": [
+        "In October a painter named Scott and his model, Tessie Reardon, were found dead in his studio in the Hamilton on Washington Square. With them lay the night-watchman of the church next door, who the doctor said had been dead for months. The Warden knows how the book got onto the painter's shelf.",
+        "The church was sold soon after, and nobody knew to whom. Every night since, a watchman has sat on its steps: a soft white man who asks everyone who passes the same question.",
+        "The second scene needs the Sign. The watchman has it."
+      ],
+      "intro": "The watchman sits on the church steps, as he does every night. \"Have you found the Yellow Sign?\"",
+      "reveal_text": "The watchman stands. His face is as soft and white as a grave-worm, and he has been dead for months.",
+      "victory": [
+        "The things from the graves are still. The watchman lies across the steps he kept, and the smell of him fills the square. In his fist, under fingers that come away, is a clasp of black onyx inlaid in gold. The Warden takes it and reads nothing in it. The others look away. Inside the empty church the organ begins to play by itself: the doxology, in a minor key."
+      ],
+      "found": "The onyx clasp that bears the Yellow Sign"
+    },
+    {
+      "id": "the_court_of_the_dragon",
+      "numeral": "IV",
+      "title": "Vespers",
+      "place": "St. Barnabé, Paris, 1920",
+      "card": [
+        "The organ on Washington Square played until dawn and stopped. On its desk lay a voluntary in a hand nobody knew, headed St. Barnabé, Paris. Vespers. The Third Bell had sailed for Havre that morning. You took the next boat.",
+        "St. Barnabé is a small, bright church near the Rue de Rivoli, not much more than a hundred years old. A man once sat through vespers there and saw the black stars from his chair.",
+        "In 1912 a company rehearsed the play in Paris. The Understudy walked out at the third bell; the rest stayed for the second act. They still hear vespers at St. Barnabé."
+      ],
+      "intro": "Vespers are over, but the organ in the west gallery does not stop. Something in the music is being hunted.",
+      "reveal_text": "The organist turns from the keys. His face is as white as his coat is black, and then it is neither.",
+      "victory": [
+        "The organ breaks off on a chord that does not resolve. The company of 1912 is gone, and the Stranger's old sides lie on a chair, marked for the Understudy. Then a glare fills the church, and the arches and the vaulted roof are not there. You see the black stars hanging in the heavens, and the wet winds from the lake of Hali are in your faces. You fall."
+      ],
+      "found": "The Stranger's sides, marked for the Understudy"
+    },
+    {
+      "id": "the_lake_of_hali",
+      "numeral": "V",
+      "title": "The Cloud Waves",
+      "place": "The shore of Hali",
+      "card": [
+        "You did not walk here. You fell, as the man in St. Barnabé fell, and woke on a shore of grey shingle under a sky with two suns in it, both going down.",
+        "Behind you a plain of sere grass runs away among stones too old for names. Before you lies the lake of Hali. Waves of cloud roll across it and break on the shore in a cold spray, and on the far side, behind the moon, stand the towers of Carcosa.",
+        "The Third Bell crossed ahead of you. Something under the water let them."
+      ],
+      "intro": "Along the shore the cloud waves break. Out of the shallows come all who sounded the depths of Hali.",
+      "reveal_text": "The black water stands up. What lies under Hali has read every page that was ever drowned in it.",
+      "victory": [
+        "The water is still. The drowned lie on the shingle; one of them wears the rags of a white silk robe. In the roots of a dead tree a stone is held fast, worn round with age. On it are your three names, the dates of your births, and room for one more date. The lake is thin and blank now, without a ripple. It bears your weight."
+      ],
+      "found": "A stone from the shore, cut with your three names"
+    },
+    {
+      "id": "carcosa",
+      "numeral": "VI",
+      "title": "The Masque",
+      "place": "Carcosa",
+      "card": [
+        "The shadows lengthen in Carcosa. The twin suns are down behind the lake, and the black stars are rising over the towers. In the highest court the masque is near its end. The masquers have laid aside their masks, and you know the faces: the Arcady's ushers, Mr. Wilde's clients, the company of 1912.",
+        "One guest has not unmasked. He stands in the Stranger's place, in tatters of the only yellow you have seen since New York, and his face is very pale.",
+        "In the Arcady a full house is holding its breath. Whatever is said here is the curtain line."
+      ],
+      "intro": "Camilla: \"You, sir, should unmask.\" The Stranger: \"Indeed?\" Cassilda: \"Indeed it's time.\"",
+      "reveal_text": "The Stranger: \"I wear no mask.\" Camilla, terrified: \"No mask? No mask!\"",
+      "victory": [
+        "The mantle falls in scalloped tatters about nothing. The pale face lies among the cast-off masks, and it has no back. The King cannot go on; the understudy goes on. \"I wear no mask,\" says the Understudy, and it is true. Cassilda cries, \"Not upon us, oh King, not upon us!\" and for once the King does as he is asked. A long way off, a curtain comes down."
+      ],
+      "found": "A scalloped tatter of yellow"
+    }
+  ],
+  "rest": "A night's rest. Wounds close and spells come back. What the play has taken from your minds does not.",
+  "fallen": "The play is not finished with them. The dead take their marks for the next scene, and leave a little more of themselves in the wings.",
+  "defeat": "Lights down. In the dark the prompter says, \"Again, from the top,\" and the scene begins as if it had never been played.",
+  "epilogue": {
+    "steady": [
+      "In the last row of the Arcady, in a Row Z that had not been there before, three people who had sat very still drew breath. Their coats were wet with spray. All around them the house was breathing again, finding hats and gloves, going out into Great Jones Street, and not one of them could say what the second act had been about.",
+      "The Meteor gave the premiere two lines: The King in Yellow, at the Arcady. One performance. The house is dark.",
+      "The prompt book and the ledger went into the Closed Room under a new seal, and the Warden stood the first watch. The Archivist catalogued them and read nothing past the names. The Understudy went back once to the empty stage, bowed to no one, and left by the front of the house.",
+      "Far off, the twin suns went down behind the lake, and the shadows lengthened in Carcosa, where they belong."
+    ],
+    "shaken": [
+      "In the last row of the Arcady, in a Row Z that had not been there before, three people who had sat very still drew breath. The whole house rose with them and began to applaud. It applauded for a long time. It was applauding you.",
+      "The notices were warm. The Meteor wrote that the supreme note of art had been struck in the second act, and could not say what happened in it. A second performance was announced for Saturday.",
+      "The Warden keeps a watch that no one has asked for. The Archivist finds pages in a familiar hand and cannot remember writing them. In mirrors the Understudy sees a face that is almost the Understudy's own, but whiter.",
+      "On Friday an envelope comes by the evening post, addressed in the hand of Mr. Wilde. Inside are three tickets. They are not for seats. They are for the stage."
+    ]
+  }
+}

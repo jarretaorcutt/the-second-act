@@ -1,0 +1,160 @@
+{
+  "_provenance": {
+    "source": "Original design for the vertical slice (Product Identity: names, codenames, backstories). Mechanics reference SRD 3.5 Open Game Content.",
+    "license_key": "original",
+    "verified": true,
+    "note": "Three established 10th-level heroes. The player picks a race for each and makes the choices listed under 'choices'. Names and backstories are placeholders for the narrative lead; they must work for any race."
+  },
+  "party": ["warden", "archivist", "understudy"],
+  "heroes": {
+    "warden": {
+      "codename": "The Warden",
+      "class": "fighter",
+      "level": 10,
+      "bio": "PLACEHOLDER for the narrative lead: a veteran who has stood guard over things that should not wake.",
+      "ability_array": [17, 15, 14, 13, 12, 10],
+      "choices": ["race", "style", "weapon", "signature_item", "human_bonus_feat"],
+      "signature_options": ["amulet_of_health_2", "periapt_of_wisdom_2", "amulet_of_natural_armor_2"],
+      "kit_common": ["ring_of_protection_1", "cloak_of_resistance_2"],
+      "skill_priority": ["intimidate", "climb", "jump", "swim", "ride", "handle_animal"],
+      "default_choices": { "race": "human", "style": "two_handed", "weapon": "greatsword", "signature_item": "periapt_of_wisdom_2", "human_bonus_feat": "improved_sunder" },
+      "styles": {
+        "two_handed": {
+          "name": "Two-handed",
+          "ability_priority": ["str", "con", "dex", "wis", "int", "cha"],
+          "weapons": ["greatsword", "greataxe", "falchion"],
+          "armor": "full_plate",
+          "shield": "",
+          "kit": ["belt_of_giant_strength_4"],
+          "feats": ["power_attack", "cleave", "great_cleave", "weapon_focus", "weapon_specialization", "greater_weapon_focus", "improved_critical", "improved_initiative", "iron_will", "toughness"],
+          "human_bonus_feat_options": ["improved_sunder", "combat_reflexes", "great_fortitude"]
+        },
+        "sword_and_shield": {
+          "name": "Sword and shield",
+          "ability_priority": ["str", "con", "dex", "wis", "int", "cha"],
+          "weapons": ["longsword", "battleaxe", "warhammer", "heavy_mace"],
+          "armor": "full_plate",
+          "shield": "heavy_steel_shield",
+          "kit": ["belt_of_giant_strength_4"],
+          "feats": ["weapon_focus", "weapon_specialization", "greater_weapon_focus", "improved_critical", "power_attack", "cleave", "improved_shield_bash", "combat_reflexes", "improved_initiative", "iron_will"],
+          "human_bonus_feat_options": ["toughness", "great_fortitude", "great_cleave"]
+        },
+        "two_weapon": {
+          "name": "Two weapons",
+          "ability_priority": ["dex", "str", "con", "wis", "int", "cha"],
+          "weapons": ["longsword", "short_sword", "rapier", "battleaxe"],
+          "off_hand": "short_sword",
+          "armor": "mithral_breastplate",
+          "shield": "",
+          "kit": ["gloves_of_dexterity_4"],
+          "feats": ["two_weapon_fighting", "improved_two_weapon_fighting", "two_weapon_defense", "weapon_focus", "weapon_specialization", "greater_weapon_focus", "improved_critical", "dodge", "improved_initiative", "iron_will"],
+          "human_bonus_feat_options": ["mobility", "combat_reflexes", "toughness"]
+        },
+        "archery": {
+          "name": "Archery",
+          "ability_priority": ["dex", "str", "con", "wis", "int", "cha"],
+          "weapons": ["composite_longbow", "longbow", "composite_shortbow"],
+          "backup_melee": "longsword",
+          "armor": "mithral_breastplate",
+          "shield": "",
+          "kit": ["gloves_of_dexterity_4"],
+          "feats": ["point_blank_shot", "precise_shot", "rapid_shot", "manyshot", "weapon_focus", "weapon_specialization", "greater_weapon_focus", "improved_critical", "improved_initiative", "iron_will"],
+          "human_bonus_feat_options": ["dodge", "toughness", "lightning_reflexes"]
+        },
+        "reach": {
+          "name": "Reach",
+          "ability_priority": ["str", "dex", "con", "int", "wis", "cha"],
+          "weapons": ["glaive", "guisarme", "longspear", "spiked_chain"],
+          "armor": "full_plate",
+          "shield": "",
+          "kit": ["belt_of_giant_strength_4"],
+          "feats": ["combat_reflexes", "combat_expertise", "improved_trip", "power_attack", "weapon_focus", "weapon_specialization", "greater_weapon_focus", "improved_critical", "improved_initiative", "iron_will"],
+          "weapon_feat_swaps": { "spiked_chain": { "replace": "improved_critical", "with": "exotic_weapon_proficiency" } },
+          "human_bonus_feat_options": ["toughness", "great_fortitude", "cleave"]
+        }
+      }
+    },
+    "archivist": {
+      "codename": "The Archivist",
+      "class": "wizard",
+      "level": 10,
+      "weapon_enhancement": 0,
+      "bio": "PLACEHOLDER for the narrative lead: a keeper of banned books who has read one page too many.",
+      "ability_array": [17, 15, 14, 13, 12, 10],
+      "choices": ["race", "spellbook", "prepared", "signature_item", "human_bonus_feat"],
+      "signature_options": ["periapt_of_wisdom_2", "amulet_of_natural_armor_2", "amulet_of_health_2"],
+      "kit_common": ["ring_of_protection_1", "cloak_of_resistance_2", "bracers_of_armor_2", "headband_of_intellect_4"],
+      "skill_priority": ["concentration", "spellcraft", "knowledge_arcana", "knowledge_religion", "knowledge_planes", "decipher_script", "knowledge_history", "knowledge_local"],
+      "default_choices": {
+        "race": "human",
+        "style": "arcanist",
+        "weapon": "quarterstaff",
+        "signature_item": "periapt_of_wisdom_2",
+        "human_bonus_feat": "toughness",
+        "spellbook": [
+          "magic_missile", "shield", "mage_armor", "grease", "comprehend_languages", "protection_from_evil", "obscuring_mist",
+          "invisibility", "knock", "see_invisibility", "mirror_image",
+          "fireball", "haste", "dispel_magic", "fly",
+          "dimension_door", "greater_invisibility", "stoneskin", "black_tentacles",
+          "cone_of_cold", "cloudkill", "passwall", "wall_of_force"
+        ],
+        "prepared": {
+          "0": ["ray_of_frost", "ray_of_frost", "acid_splash", "light"],
+          "1": ["magic_missile", "magic_missile", "shield", "mage_armor", "grease", "protection_from_evil"],
+          "2": ["invisibility", "invisibility", "knock", "mirror_image", "mirror_image", "see_invisibility"],
+          "3": ["fireball", "fireball", "haste", "fly"],
+          "4": ["dimension_door", "black_tentacles", "stoneskin", "greater_invisibility"],
+          "5": ["cone_of_cold", "cloudkill", "passwall"]
+        }
+      },
+      "styles": {
+        "arcanist": {
+          "name": "Generalist wizard",
+          "ability_priority": ["int", "dex", "con", "wis", "cha", "str"],
+          "weapons": ["quarterstaff", "dagger", "light_crossbow"],
+          "armor": "",
+          "shield": "",
+          "kit": [],
+          "feats": ["improved_initiative", "spell_penetration", "greater_spell_penetration", "combat_casting", "craft_wondrous_item", "extend_spell"],
+          "human_bonus_feat_options": ["toughness", "iron_will", "lightning_reflexes"]
+        }
+      }
+    },
+    "understudy": {
+      "codename": "The Understudy",
+      "class": "rogue",
+      "level": 10,
+      "bio": "PLACEHOLDER for the narrative lead: once cast in the play, walked out before the second act, and has been running ever since.",
+      "ability_array": [17, 15, 14, 13, 12, 10],
+      "choices": ["race", "style", "weapon", "special_ability", "signature_item", "human_bonus_feat"],
+      "signature_options": ["boots_of_elvenkind", "periapt_of_wisdom_2", "amulet_of_natural_armor_2"],
+      "kit_common": ["ring_of_protection_1", "cloak_of_resistance_2", "gloves_of_dexterity_4"],
+      "skill_priority": ["open_lock", "disable_device", "search", "spot", "listen", "hide", "move_silently", "tumble", "use_magic_device", "sense_motive", "bluff", "climb", "balance", "escape_artist"],
+      "default_choices": { "race": "human", "style": "finesse_blade", "weapon": "rapier", "special_ability": "opportunist", "signature_item": "boots_of_elvenkind", "human_bonus_feat": "combat_reflexes" },
+      "styles": {
+        "finesse_blade": {
+          "name": "Finesse blade",
+          "ability_priority": ["dex", "int", "con", "str", "wis", "cha"],
+          "weapons": ["rapier", "short_sword", "dagger"],
+          "armor": "mithral_chain_shirt",
+          "shield": "",
+          "kit": [],
+          "feats": ["weapon_finesse", "improved_initiative", "dodge", "mobility"],
+          "human_bonus_feat_options": ["combat_reflexes", "lightning_reflexes", "iron_will"]
+        },
+        "sniper": {
+          "name": "Sniper",
+          "ability_priority": ["dex", "int", "con", "str", "wis", "cha"],
+          "weapons": ["shortbow", "hand_crossbow", "light_crossbow"],
+          "backup_melee": "short_sword",
+          "armor": "mithral_chain_shirt",
+          "shield": "",
+          "kit": [],
+          "feats": ["point_blank_shot", "precise_shot", "rapid_shot", "improved_initiative"],
+          "human_bonus_feat_options": ["weapon_finesse", "dodge", "iron_will"]
+        }
+      }
+    }
+  },
+  "enhancement": { "weapon": 2, "off_hand": 1, "armor": 2, "shield": 1 }
+}

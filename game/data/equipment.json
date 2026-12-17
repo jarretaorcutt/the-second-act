@@ -1,0 +1,50 @@
+{
+  "_provenance": {
+    "source": "System Reference Document 3.5 (Open Game Content), Equipment: Weapons and Armor",
+    "license_key": "srd35",
+    "verified": false,
+    "note": "threat_min is the low end of the critical threat range (19 means 19-20). damage lists Small then Medium dice."
+  },
+  "weapons": {
+    "dagger": { "name": "Dagger", "category": "simple", "handed": "light", "kind": "melee", "damage": { "small": "1d3", "medium": "1d4" }, "threat_min": 19, "crit_mult": 2, "types": ["piercing", "slashing"], "thrown_range_ft": 10, "finesse": true },
+    "light_mace": { "name": "Light mace", "category": "simple", "handed": "light", "kind": "melee", "damage": { "small": "1d4", "medium": "1d6" }, "threat_min": 20, "crit_mult": 2, "types": ["bludgeoning"], "finesse": true },
+    "heavy_mace": { "name": "Heavy mace", "category": "simple", "handed": "one_handed", "kind": "melee", "damage": { "small": "1d6", "medium": "1d8" }, "threat_min": 20, "crit_mult": 2, "types": ["bludgeoning"] },
+    "quarterstaff": { "name": "Quarterstaff", "category": "simple", "handed": "two_handed", "kind": "melee", "damage": { "small": "1d4", "medium": "1d6" }, "threat_min": 20, "crit_mult": 2, "types": ["bludgeoning"], "double": true },
+    "longspear": { "name": "Longspear", "category": "simple", "handed": "two_handed", "kind": "melee", "damage": { "small": "1d6", "medium": "1d8" }, "threat_min": 20, "crit_mult": 3, "types": ["piercing"], "reach": true },
+    "light_crossbow": { "name": "Light crossbow", "category": "simple", "handed": "ranged", "kind": "crossbow", "damage": { "small": "1d6", "medium": "1d8" }, "threat_min": 19, "crit_mult": 2, "types": ["piercing"], "range_increment_ft": 80 },
+    "heavy_crossbow": { "name": "Heavy crossbow", "category": "simple", "handed": "ranged", "kind": "crossbow", "damage": { "small": "1d8", "medium": "1d10" }, "threat_min": 19, "crit_mult": 2, "types": ["piercing"], "range_increment_ft": 120 },
+    "short_sword": { "name": "Short sword", "category": "martial", "handed": "light", "kind": "melee", "damage": { "small": "1d4", "medium": "1d6" }, "threat_min": 19, "crit_mult": 2, "types": ["piercing"], "finesse": true },
+    "handaxe": { "name": "Handaxe", "category": "martial", "handed": "light", "kind": "melee", "damage": { "small": "1d4", "medium": "1d6" }, "threat_min": 20, "crit_mult": 3, "types": ["slashing"], "finesse": true },
+    "longsword": { "name": "Longsword", "category": "martial", "handed": "one_handed", "kind": "melee", "damage": { "small": "1d6", "medium": "1d8" }, "threat_min": 19, "crit_mult": 2, "types": ["slashing"] },
+    "rapier": { "name": "Rapier", "category": "martial", "handed": "one_handed", "kind": "melee", "damage": { "small": "1d4", "medium": "1d6" }, "threat_min": 18, "crit_mult": 2, "types": ["piercing"], "finesse": true },
+    "battleaxe": { "name": "Battleaxe", "category": "martial", "handed": "one_handed", "kind": "melee", "damage": { "small": "1d6", "medium": "1d8" }, "threat_min": 20, "crit_mult": 3, "types": ["slashing"] },
+    "warhammer": { "name": "Warhammer", "category": "martial", "handed": "one_handed", "kind": "melee", "damage": { "small": "1d6", "medium": "1d8" }, "threat_min": 20, "crit_mult": 3, "types": ["bludgeoning"] },
+    "scimitar": { "name": "Scimitar", "category": "martial", "handed": "one_handed", "kind": "melee", "damage": { "small": "1d4", "medium": "1d6" }, "threat_min": 18, "crit_mult": 2, "types": ["slashing"] },
+    "greatsword": { "name": "Greatsword", "category": "martial", "handed": "two_handed", "kind": "melee", "damage": { "small": "1d10", "medium": "2d6" }, "threat_min": 19, "crit_mult": 2, "types": ["slashing"] },
+    "greataxe": { "name": "Greataxe", "category": "martial", "handed": "two_handed", "kind": "melee", "damage": { "small": "1d10", "medium": "1d12" }, "threat_min": 20, "crit_mult": 3, "types": ["slashing"] },
+    "falchion": { "name": "Falchion", "category": "martial", "handed": "two_handed", "kind": "melee", "damage": { "small": "1d6", "medium": "2d4" }, "threat_min": 18, "crit_mult": 2, "types": ["slashing"] },
+    "glaive": { "name": "Glaive", "category": "martial", "handed": "two_handed", "kind": "melee", "damage": { "small": "1d8", "medium": "1d10" }, "threat_min": 20, "crit_mult": 3, "types": ["slashing"], "reach": true },
+    "guisarme": { "name": "Guisarme", "category": "martial", "handed": "two_handed", "kind": "melee", "damage": { "small": "1d6", "medium": "2d4" }, "threat_min": 20, "crit_mult": 3, "types": ["slashing"], "reach": true, "trip": true },
+    "longbow": { "name": "Longbow", "category": "martial", "handed": "ranged", "kind": "bow", "damage": { "small": "1d6", "medium": "1d8" }, "threat_min": 20, "crit_mult": 3, "types": ["piercing"], "range_increment_ft": 100 },
+    "composite_longbow": { "name": "Composite longbow", "category": "martial", "handed": "ranged", "kind": "bow", "composite": true, "damage": { "small": "1d6", "medium": "1d8" }, "threat_min": 20, "crit_mult": 3, "types": ["piercing"], "range_increment_ft": 110 },
+    "shortbow": { "name": "Shortbow", "category": "martial", "handed": "ranged", "kind": "bow", "damage": { "small": "1d4", "medium": "1d6" }, "threat_min": 20, "crit_mult": 3, "types": ["piercing"], "range_increment_ft": 60 },
+    "composite_shortbow": { "name": "Composite shortbow", "category": "martial", "handed": "ranged", "kind": "bow", "composite": true, "damage": { "small": "1d4", "medium": "1d6" }, "threat_min": 20, "crit_mult": 3, "types": ["piercing"], "range_increment_ft": 70 },
+    "hand_crossbow": { "name": "Hand crossbow", "category": "exotic", "handed": "ranged", "kind": "crossbow", "damage": { "small": "1d2", "medium": "1d3" }, "threat_min": 19, "crit_mult": 2, "types": ["piercing"], "range_increment_ft": 30 },
+    "spiked_chain": { "name": "Spiked chain", "category": "exotic", "handed": "two_handed", "kind": "melee", "damage": { "small": "1d6", "medium": "2d4" }, "threat_min": 20, "crit_mult": 2, "types": ["piercing"], "reach": true, "reach_adjacent": true, "finesse": true, "trip": true },
+    "dwarven_waraxe": { "name": "Dwarven waraxe", "category": "exotic", "handed": "one_handed", "kind": "melee", "damage": { "small": "1d8", "medium": "1d10" }, "threat_min": 20, "crit_mult": 3, "types": ["slashing"] }
+  },
+  "armor": {
+    "leather": { "name": "Leather", "category": "light", "bonus": 2, "max_dex": 6, "check_penalty": 0, "spell_failure": 10 },
+    "studded_leather": { "name": "Studded leather", "category": "light", "bonus": 3, "max_dex": 5, "check_penalty": -1, "spell_failure": 15 },
+    "chain_shirt": { "name": "Chain shirt", "category": "light", "bonus": 4, "max_dex": 4, "check_penalty": -2, "spell_failure": 20 },
+    "mithral_chain_shirt": { "name": "Mithral chain shirt", "category": "light", "bonus": 4, "max_dex": 6, "check_penalty": 0, "spell_failure": 10 },
+    "breastplate": { "name": "Breastplate", "category": "medium", "bonus": 5, "max_dex": 3, "check_penalty": -4, "spell_failure": 25 },
+    "mithral_breastplate": { "name": "Mithral breastplate", "category": "light", "bonus": 5, "max_dex": 5, "check_penalty": -1, "spell_failure": 15 },
+    "full_plate": { "name": "Full plate", "category": "heavy", "bonus": 8, "max_dex": 1, "check_penalty": -6, "spell_failure": 35 }
+  },
+  "shields": {
+    "light_steel_shield": { "name": "Light steel shield", "bonus": 1, "check_penalty": -1, "spell_failure": 5 },
+    "heavy_steel_shield": { "name": "Heavy steel shield", "bonus": 2, "check_penalty": -2, "spell_failure": 15 }
+  },
+  "speed_in_medium_or_heavy_armor": { "30": 20, "20": 15 }
+}

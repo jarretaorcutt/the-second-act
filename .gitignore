@@ -1,0 +1,21 @@
+# Godot editor and engine binaries (download Godot 4.8 to tools/godot/)
+tools/godot/
+tools/godot-download/
+game/.godot/
+# Written for a moment by tools/record_trailer.sh to record in portrait
+game/override.cfg
+*.tmp
+
+# Older graybox captures; the current ones are kept
+screenshots/*.png
+screenshots/encounter_one/
+screenshots/art/
+
+# Recorded clips and exported sounds (make them again with --write-movie / --export-sounds)
+renders/
+
+# Exported builds (make them with --export-release; see README)
+build/
+
+# Pictures from --omencheck
+screenshots/omens/

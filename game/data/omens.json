@@ -1,0 +1,128 @@
+{
+  "the_house": {
+    "blessings": [
+      {"name": "The Warden's Oath", "at": [5, 19], "rounds": 2, "hint": "+1 attack", "effect": {"attack": 1}},
+      {"name": "The Archivist's Candle", "at": [7, 17], "rounds": 2, "hint": "+2 Will saves", "effect": {"saves": {"will": 2}}},
+      {"name": "The Understudy's Thread", "at": [11, 19], "rounds": 2, "hint": "+10 ft speed", "effect": {"speed_bonus": 10}}
+    ],
+    "wards": {
+      "name": "cursed footlight",
+      "plural": "cursed footlights",
+      "at": [[2, 6], [13, 6]],
+      "rows": [1, 7],
+      "color": [0.62, 0.36, 0.86],
+      "curse": "Stage Fright",
+      "hint": "-2 attack",
+      "effect": {"attack": -2},
+      "warn": "The footlights turn violet. The marked stage will curse the next round.",
+      "flare": "The cursed footlights flare!",
+      "all_silent": "The audience will not rise again tonight."
+    },
+    "mood": {"kind": "theatre", "motes": [0.63, 0.5, 0.36], "drift": [0.25, 1.0, 0.12]}
+  },
+  "the_repairer": {
+    "blessings": [
+      {"name": "Hawberk's Rivet", "at": [5, 17], "rounds": 2, "hint": "+1 attack", "effect": {"attack": 1}},
+      {"name": "A Page Left Blank", "at": [7, 17], "rounds": 2, "hint": "+2 Will saves", "effect": {"saves": {"will": 2}}},
+      {"name": "The Cat's Errand", "at": [10, 17], "rounds": 2, "hint": "+10 ft speed", "effect": {"speed_bonus": 10}}
+    ],
+    "wards": {
+      "name": "call bell",
+      "plural": "call bells",
+      "at": [[3, 8], [12, 8]],
+      "rows": [4, 13],
+      "color": [0.92, 0.42, 0.24],
+      "curse": "The Third Bell",
+      "hint": "-2 on saves",
+      "effect": {"saves": {"all": -2}},
+      "warn": "Two bells have rung. The marked rooms wait for the third.",
+      "flare": "The third bell rings!",
+      "all_silent": "No one is called tonight."
+    },
+    "mood": {"kind": "rooms", "motes": [0.62, 0.54, 0.4], "drift": [0.1, -0.5, 0.1]}
+  },
+  "the_churchyard": {
+    "blessings": [
+      {"name": "The Sexton's Spade", "at": [5, 16], "rounds": 3, "hint": "+1 attack", "effect": {"attack": 1}},
+      {"name": "A Name on a Stone", "at": [7, 16], "rounds": 3, "hint": "+2 Will saves", "effect": {"saves": {"will": 2}}},
+      {"name": "The Lych Gate Key", "at": [10, 16], "rounds": 3, "hint": "+10 ft speed", "effect": {"speed_bonus": 10}}
+    ],
+    "wards": {
+      "name": "corpse candle",
+      "plural": "corpse candles",
+      "at": [[3, 8], [12, 8]],
+      "rows": [5, 14],
+      "color": [0.90, 0.28, 0.38],
+      "curse": "Grave Cold",
+      "hint": "-10 ft speed",
+      "effect": {"speed_bonus": -10},
+      "warn": "The corpse candles burn low and red. The marked ground is turning cold.",
+      "flare": "The cold comes up out of the graves!",
+      "all_silent": "The dead have no light to walk by."
+    },
+    "mood": {"kind": "churchyard", "motes": [0.42, 0.6, 0.52], "drift": [0.6, 0.15, 0.1]}
+  },
+  "the_court_of_the_dragon": {
+    "blessings": [
+      {"name": "The Verger's Staff", "at": [5, 16], "rounds": 3, "hint": "+1 attack", "effect": {"attack": 1}},
+      {"name": "The Unsung Psalm", "at": [7, 16], "rounds": 3, "hint": "+2 Will saves", "effect": {"saves": {"will": 2}}},
+      {"name": "The North Door", "at": [10, 16], "rounds": 3, "hint": "+10 ft speed", "effect": {"speed_bonus": 10}}
+    ],
+    "wards": {
+      "name": "black censer",
+      "plural": "black censers",
+      "at": [[2, 12], [13, 12]],
+      "rows": [6, 15],
+      "color": [0.86, 0.24, 0.60],
+      "curse": "The Hunting Chord",
+      "hint": "-2 attack",
+      "effect": {"attack": -2},
+      "warn": "The organ draws breath. The next chord is meant for the marked nave.",
+      "flare": "The organ strikes the hunting chord!",
+      "all_silent": "The music has lost your scent."
+    },
+    "mood": {"kind": "nave", "motes": [0.55, 0.5, 0.72], "drift": [0.1, 0.6, 0.1]}
+  },
+  "the_lake_of_hali": {
+    "blessings": [
+      {"name": "A Spar from a Drowned Ship", "at": [5, 16], "rounds": 4, "hint": "+1 attack", "effect": {"attack": 1}},
+      {"name": "The Song Cassilda Kept", "at": [7, 16], "rounds": 4, "hint": "+2 Will saves", "effect": {"saves": {"will": 2}}},
+      {"name": "The Ferryman's Rope", "at": [10, 16], "rounds": 4, "hint": "+10 ft speed", "effect": {"speed_bonus": 10}}
+    ],
+    "wards": {
+      "name": "drowned lamp",
+      "plural": "drowned lamps",
+      "at": [[4, 10], [10, 10]],
+      "rows": [6, 14],
+      "color": [0.66, 0.34, 0.90],
+      "curse": "Undertow",
+      "hint": "-10 ft speed, -1 attack",
+      "effect": {"speed_bonus": -10, "attack": -1},
+      "warn": "The lamps gutter and the water draws back. The marked shore is next.",
+      "flare": "The cloud waves break over the shore!",
+      "all_silent": "Hali forgets that you were here."
+    },
+    "mood": {"kind": "shore", "motes": [0.5, 0.7, 0.76], "drift": [0.2, 0.2, 0.8]}
+  },
+  "carcosa": {
+    "blessings": [
+      {"name": "The Warden's Own Face", "at": [5, 16], "rounds": 4, "hint": "+1 attack", "effect": {"attack": 1}},
+      {"name": "The Archivist's True Name", "at": [7, 16], "rounds": 4, "hint": "+2 Will saves", "effect": {"saves": {"will": 2}}},
+      {"name": "The Understudy's Last Line", "at": [10, 16], "rounds": 4, "hint": "+10 ft speed", "effect": {"speed_bonus": 10}}
+    ],
+    "wards": {
+      "name": "empty mask",
+      "plural": "empty masks",
+      "at": [[4, 11], [11, 11]],
+      "rows": [5, 14],
+      "color": [0.96, 0.20, 0.24],
+      "curse": "Unmasked",
+      "hint": "-2 AC",
+      "effect": {"ac": {"dodge": -2}},
+      "warn": "The empty masks turn to look. The marked court is about to be seen.",
+      "flare": "The masks open their eyes!",
+      "all_silent": "There is no one left to be seen by."
+    },
+    "mood": {"kind": "court", "motes": [0.85, 0.62, 0.66], "drift": [0.3, 0.7, -0.2]}
+  }
+}

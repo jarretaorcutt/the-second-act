@@ -1,0 +1,1836 @@
+{
+  "_provenance": {
+    "source": "Original encounter design for the vertical slice (Product Identity). Monsters and rules are SRD 3.5 Open Game Content.",
+    "license_key": "original",
+    "verified": true,
+    "note": "Encounter level is roughly 8 for a four-person party; with three 10th-level heroes it is the slice's opening fight, meant to teach the systems rather than to threaten. Tune in the balance pass."
+  },
+  "encounters": {
+    "the_house": {
+      "name": "The House",
+      "intro": "The performance has already begun. Somewhere in the second act, the audience stopped breathing.",
+      "cols": 16,
+      "rows": 20,
+      "stage_rows": 5,
+      "blocked_rects": [
+        [
+          0,
+          0,
+          15,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          5
+        ],
+        [
+          15,
+          4,
+          15,
+          5
+        ]
+      ],
+      "difficult_rects": [
+        [
+          0,
+          8,
+          6,
+          18
+        ],
+        [
+          9,
+          8,
+          15,
+          18
+        ]
+      ],
+      "terrain_notes": "Row 0 is behind the curtain. The proscenium pillars block two squares on each side. Seat rows are difficult terrain; climbing onto or off the stage costs double.",
+      "trigger_row": 16,
+      "explore_start": [
+        7,
+        19
+      ],
+      "formation": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "reveal": {
+        "monster": "cloaker",
+        "loss": "0/1d4",
+        "text": "The black curtain-shape over the stage unfolds, and it is not cloth."
+      },
+      "foes": [
+        {
+          "monster": "cult_acolyte",
+          "name": "Cult acolyte 1",
+          "pos": [
+            4,
+            2
+          ],
+          "ai": "ranged"
+        },
+        {
+          "monster": "cult_acolyte",
+          "name": "Cult acolyte 2",
+          "pos": [
+            11,
+            2
+          ],
+          "ai": "ranged"
+        },
+        {
+          "monster": "cult_acolyte",
+          "name": "Cult acolyte 3",
+          "pos": [
+            3,
+            10
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "cult_acolyte",
+          "name": "Cult acolyte 4",
+          "pos": [
+            12,
+            11
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "cult_acolyte",
+          "name": "Cult acolyte 5",
+          "pos": [
+            5,
+            13
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "cult_acolyte",
+          "name": "Cult acolyte 6",
+          "pos": [
+            10,
+            9
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "cloaker",
+          "name": "Cloaker",
+          "pos": [
+            7,
+            1
+          ],
+          "ai": "cloaker"
+        }
+      ]
+    },
+    "the_repairer": {
+      "name": "The Repairer of Reputations",
+      "intro": "The clients are waiting to be called. A bell rings once, then twice. They are waiting for the third.",
+      "combat_banner": "THE CLIENTS RISE",
+      "quiet": "The rooms are quiet. A cat is purring somewhere.",
+      "explore_hint": "Go up into Mr. Wilde's rooms: click the floor to walk there, or Space to walk on.",
+      "victory_line": "The ledger lies open. Every client is accounted for.",
+      "defeat_line": "Mr. Wilde makes a note in the ledger.",
+      "map_entry": "stairs down to Hawberk's shop",
+      "map_labels": [
+        [
+          7,
+          1,
+          "safe"
+        ],
+        [
+          7,
+          12,
+          "parlour"
+        ],
+        [
+          7,
+          5,
+          "study"
+        ]
+      ],
+      "layout": [
+        "################",
+        "#.....,..,.....#",
+        "#.+..........+.#",
+        "#.,,........,,.#",
+        "#......++......#",
+        "#,............,#",
+        "#..+........+..#",
+        "#,,..........,,#",
+        "#......,,......#",
+        "####..####..####",
+        "#..............#",
+        "#.+..,....,..+.#",
+        "#....+....+....#",
+        "#,,..........,,#",
+        "#......,,......#",
+        "#..............#",
+        "######....######",
+        "#,,..........,,#",
+        "#..............#",
+        "#..............#"
+      ],
+      "explore_start": [
+        7,
+        19
+      ],
+      "formation": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "trigger_row": 14,
+      "set": {
+        "floor": "boards",
+        "rough": "papers",
+        "wall": "plaster",
+        "wall_low": "plaster",
+        "pillar": "plaster",
+        "obstacle": "desk",
+        "obstacle_size": [
+          1.3,
+          0.8,
+          0.9
+        ],
+        "ceiling": "plaster",
+        "wall_h": 3.6,
+        "background": [
+          0.02,
+          0.02,
+          0.03
+        ],
+        "ambient": [
+          0.46,
+          0.4,
+          0.36
+        ],
+        "ambient_energy": 0.55,
+        "fog": 0.035,
+        "fog_color": [
+          0.55,
+          0.5,
+          0.45
+        ],
+        "moon": {
+          "color": [
+            0.45,
+            0.5,
+            0.8
+          ],
+          "energy": 0.35,
+          "angle": [
+            -55,
+            25
+          ]
+        },
+        "lamps": [
+          [
+            2,
+            2,
+            1.3,
+            [
+              1.0,
+              0.62,
+              0.34
+            ],
+            1.5,
+            6.5
+          ],
+          [
+            13,
+            2,
+            1.3,
+            [
+              1.0,
+              0.62,
+              0.34
+            ],
+            1.5,
+            6.5
+          ],
+          [
+            7,
+            4,
+            1.3,
+            [
+              1.0,
+              0.62,
+              0.34
+            ],
+            1.2,
+            6.0
+          ],
+          [
+            2,
+            11,
+            1.3,
+            [
+              1.0,
+              0.62,
+              0.34
+            ],
+            1.4,
+            6.5
+          ],
+          [
+            13,
+            11,
+            1.3,
+            [
+              1.0,
+              0.62,
+              0.34
+            ],
+            1.4,
+            6.5
+          ],
+          [
+            7,
+            18,
+            2.6,
+            [
+              1.0,
+              0.62,
+              0.34
+            ],
+            1.2,
+            7.0
+          ]
+        ],
+        "props": [
+          {
+            "mat": "armour_rack",
+            "at": [
+              0.62,
+              18
+            ],
+            "size": [
+              0.25,
+              1.9,
+              2.6
+            ]
+          },
+          {
+            "mat": "armour_rack",
+            "at": [
+              14.38,
+              18
+            ],
+            "size": [
+              0.25,
+              1.9,
+              2.6
+            ]
+          },
+          {
+            "mat": "armour_rack",
+            "at": [
+              0.62,
+              12
+            ],
+            "size": [
+              0.25,
+              1.9,
+              2.2
+            ]
+          }
+        ]
+      },
+      "reveal": {
+        "monster": "gibbering_mouther",
+        "loss": "1/1d6",
+        "prop": "iron_safe",
+        "prop_size": [
+          1.3,
+          1.6,
+          1.1
+        ],
+        "text": "The time lock on the iron safe runs out. The door swings open, and what is inside speaks in all their voices."
+      },
+      "foes": [
+        {
+          "monster": "cult_acolyte",
+          "name": "Client 1",
+          "pos": [
+            3,
+            10
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "cult_acolyte",
+          "name": "Client 2",
+          "pos": [
+            12,
+            10
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "cult_acolyte",
+          "name": "Client 3",
+          "pos": [
+            4,
+            5
+          ],
+          "ai": "ranged"
+        },
+        {
+          "monster": "cult_acolyte",
+          "name": "Client 4",
+          "pos": [
+            11,
+            5
+          ],
+          "ai": "ranged"
+        },
+        {
+          "monster": "herald",
+          "name": "Mr. Steylette",
+          "pos": [
+            7,
+            6
+          ],
+          "ai": "ranged"
+        },
+        {
+          "monster": "gibbering_mouther",
+          "name": "The thing in the safe",
+          "pos": [
+            7,
+            1
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "cult_acolyte",
+          "name": "Client 5",
+          "pos": [
+            1,
+            1
+          ],
+          "ai": "ranged"
+        },
+        {
+          "monster": "cult_acolyte",
+          "name": "Client 6",
+          "pos": [
+            14,
+            1
+          ],
+          "ai": "ranged"
+        },
+        {
+          "monster": "cult_acolyte",
+          "name": "Client 7",
+          "pos": [
+            2,
+            12
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "cult_acolyte",
+          "name": "Client 8",
+          "pos": [
+            13,
+            12
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "herald",
+          "name": "Herald of the Sign 1",
+          "pos": [
+            3,
+            7
+          ],
+          "ai": "ranged"
+        },
+        {
+          "monster": "herald",
+          "name": "Herald of the Sign 2",
+          "pos": [
+            12,
+            7
+          ],
+          "ai": "ranged"
+        },
+        {
+          "monster": "herald",
+          "name": "Herald of the Sign 3",
+          "pos": [
+            1,
+            4
+          ],
+          "ai": "ranged"
+        },
+        {
+          "monster": "herald",
+          "name": "Herald of the Sign 4",
+          "pos": [
+            14,
+            4
+          ],
+          "ai": "ranged"
+        },
+        {
+          "monster": "cult_acolyte",
+          "name": "Client 9",
+          "pos": [
+            5,
+            15
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "cult_acolyte",
+          "name": "Client 10",
+          "pos": [
+            10,
+            15
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "herald",
+          "name": "Herald of the Sign 5",
+          "pos": [
+            7,
+            12
+          ],
+          "ai": "ranged"
+        },
+        {
+          "monster": "cult_acolyte",
+          "name": "Client 11",
+          "pos": [
+            6,
+            2
+          ],
+          "ai": "ranged"
+        },
+        {
+          "monster": "cult_acolyte",
+          "name": "Client 12",
+          "pos": [
+            9,
+            2
+          ],
+          "ai": "ranged"
+        }
+      ],
+      "ambience": {
+        "explore": "amb_rooms",
+        "combat": "amb_combat"
+      }
+    },
+    "the_churchyard": {
+      "name": "The Churchyard",
+      "intro": "The watchman sits on the church steps, as he does every night. \"Have you found the Yellow Sign?\"",
+      "combat_banner": "THE GRAVES OPEN",
+      "quiet": "Nothing moves among the stones.",
+      "explore_hint": "Cross the churchyard: click the floor to walk there, or Space to walk on.",
+      "victory_line": "The watchman lies across the steps he kept.",
+      "defeat_line": "The watchman goes back to his seat on the steps.",
+      "map_entry": "the street and the studio",
+      "map_labels": [
+        [
+          7,
+          0,
+          "church"
+        ],
+        [
+          7,
+          3,
+          "steps"
+        ]
+      ],
+      "layout": [
+        "################",
+        "################",
+        "......====......",
+        "..+...====...+..",
+        ".,,..........,,.",
+        ".+..+..,,..+..+.",
+        "......+..+......",
+        ".,,+........+,,.",
+        "......,,,,......",
+        ".+..+......+..+.",
+        "..,,...+.+..,,..",
+        ".+.....,,.....+.",
+        "....+......+....",
+        ".,,..........,,.",
+        "..+..+....+..+..",
+        "................",
+        ".+............+.",
+        "................",
+        "................",
+        "................"
+      ],
+      "explore_start": [
+        7,
+        19
+      ],
+      "formation": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "trigger_row": 15,
+      "set": {
+        "floor": "grass",
+        "rough": "grave_dirt",
+        "wall": "church_stone",
+        "wall_low": "church_stone",
+        "raised": "church_stone",
+        "raised_side": "church_stone",
+        "obstacle": "headstone",
+        "obstacle_size": [
+          0.95,
+          1.15,
+          0.35
+        ],
+        "wall_h": 9.0,
+        "background": [
+          0.02,
+          0.025,
+          0.06
+        ],
+        "ambient": [
+          0.36,
+          0.4,
+          0.6
+        ],
+        "ambient_energy": 0.72,
+        "fog": 0.05,
+        "fog_color": [
+          0.5,
+          0.55,
+          0.7
+        ],
+        "moon": {
+          "color": [
+            0.55,
+            0.62,
+            0.95
+          ],
+          "energy": 0.8,
+          "angle": [
+            -48,
+            32
+          ]
+        },
+        "lamps": [
+          [
+            7.5,
+            2,
+            2.9,
+            [
+              1.0,
+              0.62,
+              0.34
+            ],
+            1.8,
+            7.0
+          ],
+          [
+            1,
+            18,
+            3.2,
+            [
+              0.9,
+              0.8,
+              0.6
+            ],
+            1.4,
+            8.0
+          ],
+          [
+            14,
+            18,
+            3.2,
+            [
+              0.9,
+              0.8,
+              0.6
+            ],
+            1.4,
+            8.0
+          ]
+        ],
+        "props": [
+          {
+            "mat": "gravel",
+            "at": [
+              7.5,
+              11
+            ],
+            "size": [
+              3.0,
+              0.03,
+              25.0
+            ]
+          },
+          {
+            "mat": "stained_glass",
+            "at": [
+              3,
+              1.47
+            ],
+            "size": [
+              1.4,
+              2.6,
+              0.08
+            ],
+            "y": 2.6,
+            "tall": true,
+            "unlit": true
+          },
+          {
+            "mat": "stained_glass",
+            "at": [
+              12,
+              1.47
+            ],
+            "size": [
+              1.4,
+              2.6,
+              0.08
+            ],
+            "y": 2.6,
+            "tall": true,
+            "unlit": true
+          },
+          {
+            "mat": "boards",
+            "at": [
+              7.5,
+              1.47
+            ],
+            "size": [
+              2.4,
+              3.2,
+              0.1
+            ],
+            "y": 1.125
+          },
+          {
+            "mat": "iron_fence",
+            "at": [
+              -0.6,
+              10
+            ],
+            "size": [
+              0.08,
+              1.7,
+              30.0
+            ]
+          },
+          {
+            "mat": "iron_fence",
+            "at": [
+              15.6,
+              10
+            ],
+            "size": [
+              0.08,
+              1.7,
+              30.0
+            ]
+          }
+        ]
+      },
+      "reveal": {
+        "monster": "ghast",
+        "loss": "1/1d6",
+        "mask_sprite": "watchman",
+        "text": "The watchman stands. His face is as soft and white as a grave-worm, and he has been dead for months.",
+        "name": "The watchman"
+      },
+      "foes": [
+        {
+          "monster": "ghast",
+          "name": "The watchman",
+          "pos": [
+            7,
+            2
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "ghoul",
+          "name": "Ghoul 1",
+          "pos": [
+            1,
+            4
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "ghoul",
+          "name": "Ghoul 2",
+          "pos": [
+            14,
+            4
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "ghoul",
+          "name": "Ghoul 3",
+          "pos": [
+            7,
+            8
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "ghoul",
+          "name": "Ghoul 4",
+          "pos": [
+            2,
+            10
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "ghoul",
+          "name": "Ghoul 5",
+          "pos": [
+            13,
+            10
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "ghoul",
+          "name": "Ghoul 6",
+          "pos": [
+            8,
+            11
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "ghoul",
+          "name": "Ghoul 7",
+          "pos": [
+            4,
+            2
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "ghoul",
+          "name": "Ghoul 8",
+          "pos": [
+            11,
+            2
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "ghast",
+          "name": "Ghast 1",
+          "pos": [
+            0,
+            7
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "ghast",
+          "name": "Ghast 2",
+          "pos": [
+            15,
+            7
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "ghast",
+          "name": "Ghast 3",
+          "pos": [
+            3,
+            13
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "ghast",
+          "name": "Ghast 4",
+          "pos": [
+            12,
+            13
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "ghast",
+          "name": "Ghast 5",
+          "pos": [
+            7,
+            5
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "ghast",
+          "name": "Ghast 6",
+          "pos": [
+            8,
+            3
+          ],
+          "ai": "melee"
+        }
+      ],
+      "ambience": {
+        "explore": "amb_churchyard",
+        "combat": "amb_combat"
+      }
+    },
+    "the_court_of_the_dragon": {
+      "name": "In the Court of the Dragon",
+      "intro": "Vespers are over, but the organ in the west gallery does not stop. Something in the music is being hunted.",
+      "combat_banner": "THE CONGREGATION TURNS",
+      "quiet": "Only the organ, and under it, breathing.",
+      "explore_hint": "Walk up the nave: click the floor to walk there, or Space to walk on.",
+      "victory_line": "The organ stops in the middle of a chord.",
+      "defeat_line": "The organ plays on. It was always playing for you.",
+      "map_entry": "west door",
+      "map_labels": [
+        [
+          7,
+          2,
+          "choir"
+        ],
+        [
+          7,
+          10,
+          "nave"
+        ]
+      ],
+      "layout": [
+        "################",
+        "#======^^======#",
+        "#==============#",
+        "#==============#",
+        "#..o........o..#",
+        "#,,,,,,..,,,,,,#",
+        "#..............#",
+        "#,,o,,,..,,,o,,#",
+        "#..............#",
+        "#,,,,,,..,,,,,,#",
+        "#..o........o..#",
+        "#,,,,,,..,,,,,,#",
+        "#..............#",
+        "#,,o,,,..,,,o,,#",
+        "#..............#",
+        "#,,,,,,..,,,,,,#",
+        "#..o........o..#",
+        "#..............#",
+        "#..............#",
+        "######....######"
+      ],
+      "explore_start": [
+        7,
+        19
+      ],
+      "formation": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "trigger_row": 15,
+      "set": {
+        "floor": "flagstone",
+        "rough": "pew",
+        "wall": "nave_wall",
+        "wall_low": "nave_wall",
+        "pillar": "pillar_stone",
+        "raised": "flagstone",
+        "raised_side": "nave_wall",
+        "raised_obstacle": "altar",
+        "obstacle": "pew",
+        "obstacle_size": [
+          1.3,
+          1.0,
+          1.0
+        ],
+        "wall_h": 10.0,
+        "ceiling": "nave_wall",
+        "background": [
+          0.01,
+          0.01,
+          0.03
+        ],
+        "ambient": [
+          0.38,
+          0.36,
+          0.55
+        ],
+        "ambient_energy": 0.66,
+        "fog": 0.045,
+        "fog_color": [
+          0.55,
+          0.5,
+          0.65
+        ],
+        "moon": {
+          "color": [
+            0.6,
+            0.55,
+            0.95
+          ],
+          "energy": 0.45,
+          "angle": [
+            -60,
+            -20
+          ]
+        },
+        "lamps": [
+          [
+            3,
+            1,
+            2.3,
+            [
+              1.0,
+              0.62,
+              0.34
+            ],
+            1.6,
+            6.0
+          ],
+          [
+            12,
+            1,
+            2.3,
+            [
+              1.0,
+              0.62,
+              0.34
+            ],
+            1.6,
+            6.0
+          ],
+          [
+            1,
+            8,
+            2.4,
+            [
+              1.0,
+              0.62,
+              0.34
+            ],
+            1.3,
+            6.5
+          ],
+          [
+            14,
+            8,
+            2.4,
+            [
+              1.0,
+              0.62,
+              0.34
+            ],
+            1.3,
+            6.5
+          ],
+          [
+            1,
+            14,
+            2.4,
+            [
+              1.0,
+              0.62,
+              0.34
+            ],
+            1.3,
+            6.5
+          ],
+          [
+            14,
+            14,
+            2.4,
+            [
+              1.0,
+              0.62,
+              0.34
+            ],
+            1.3,
+            6.5
+          ]
+        ],
+        "props": [
+          {
+            "mat": "organ_pipes",
+            "at": [
+              11.5,
+              0.62
+            ],
+            "size": [
+              4.4,
+              5.5,
+              0.25
+            ],
+            "y": 1.125
+          },
+          {
+            "mat": "stained_glass",
+            "at": [
+              0.55,
+              6
+            ],
+            "size": [
+              0.08,
+              3.4,
+              1.6
+            ],
+            "y": 2.8,
+            "tall": true,
+            "unlit": true
+          },
+          {
+            "mat": "stained_glass",
+            "at": [
+              0.55,
+              12
+            ],
+            "size": [
+              0.08,
+              3.4,
+              1.6
+            ],
+            "y": 2.8,
+            "tall": true,
+            "unlit": true
+          },
+          {
+            "mat": "stained_glass",
+            "at": [
+              14.45,
+              6
+            ],
+            "size": [
+              0.08,
+              3.4,
+              1.6
+            ],
+            "y": 2.8,
+            "tall": true,
+            "unlit": true
+          },
+          {
+            "mat": "stained_glass",
+            "at": [
+              14.45,
+              12
+            ],
+            "size": [
+              0.08,
+              3.4,
+              1.6
+            ],
+            "y": 2.8,
+            "tall": true,
+            "unlit": true
+          },
+          {
+            "mat": "stained_glass",
+            "at": [
+              7.5,
+              0.55
+            ],
+            "size": [
+              2.6,
+              4.0,
+              0.08
+            ],
+            "y": 4.2,
+            "tall": true,
+            "unlit": true
+          }
+        ]
+      },
+      "reveal": {
+        "monster": "chaos_beast",
+        "name": "The organist",
+        "loss": "1/1d6",
+        "mask_sprite": "organist",
+        "text": "The organist turns from the keys. His face is as white as his coat is black, and then it is neither."
+      },
+      "foes": [
+        {
+          "monster": "chaos_beast",
+          "name": "The organist",
+          "pos": [
+            12,
+            2
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "chaos_beast",
+          "name": "A parishioner",
+          "pos": [
+            3,
+            8
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "herald",
+          "name": "M. Varenne",
+          "pos": [
+            7,
+            3
+          ],
+          "ai": "ranged"
+        },
+        {
+          "monster": "cult_acolyte",
+          "name": "Acolyte 1",
+          "pos": [
+            2,
+            4
+          ],
+          "ai": "ranged"
+        },
+        {
+          "monster": "cult_acolyte",
+          "name": "Acolyte 2",
+          "pos": [
+            13,
+            4
+          ],
+          "ai": "ranged"
+        },
+        {
+          "monster": "cult_acolyte",
+          "name": "Acolyte 3",
+          "pos": [
+            10,
+            10
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "chaos_beast",
+          "name": "A parishioner 2",
+          "pos": [
+            12,
+            12
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "chaos_beast",
+          "name": "A parishioner 3",
+          "pos": [
+            6,
+            6
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "cult_acolyte",
+          "name": "Acolyte 4",
+          "pos": [
+            4,
+            14
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "cult_acolyte",
+          "name": "Acolyte 5",
+          "pos": [
+            11,
+            14
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "herald",
+          "name": "Herald of the Sign",
+          "pos": [
+            8,
+            10
+          ],
+          "ai": "ranged"
+        },
+        {
+          "monster": "chaos_beast",
+          "name": "A parishioner 4",
+          "pos": [
+            2,
+            16
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "herald",
+          "name": "Herald of the Sign 2",
+          "pos": [
+            13,
+            6
+          ],
+          "ai": "ranged"
+        }
+      ],
+      "ambience": {
+        "explore": "amb_church",
+        "combat": "amb_combat"
+      }
+    },
+    "the_lake_of_hali": {
+      "name": "The Lake of Hali",
+      "intro": "Along the shore the cloud waves break. Out of the shallows come all who sounded the depths of Hali.",
+      "combat_banner": "THE CLOUD-WAVES BREAK",
+      "quiet": "The waves make no sound when they break.",
+      "explore_hint": "Walk down to the shore: click the floor to walk there, or Space to walk on.",
+      "victory_line": "The lake is still. On the far shore the towers wait.",
+      "defeat_line": "The cloud-waves close over the company.",
+      "map_entry": "the road from the towers",
+      "map_labels": [
+        [
+          7,
+          2,
+          "Hali"
+        ]
+      ],
+      "layout": [
+        "~~~~~~~~~~~~~~~~",
+        "~~~~~~~~~~~~~~~~",
+        "~~~~~~~~~~~~~~~~",
+        "~~~~~~~~~~~~~~~~",
+        "~~~~~~+~~~~~~~~~",
+        "~~~,,~~~~~~,,~~~",
+        ".~~,,,~~~~,,,~~.",
+        "..,,,..~~..,,,..",
+        ".+..,....~....+.",
+        "....,..+...,....",
+        "..,,.......,,...",
+        ".+....,,,....+..",
+        "....+........+..",
+        "..,,..+.....,,..",
+        "................",
+        ".+..,,....,,..+.",
+        "................",
+        "..,.........,...",
+        "................",
+        "................"
+      ],
+      "explore_start": [
+        7,
+        19
+      ],
+      "formation": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "trigger_row": 13,
+      "set": {
+        "floor": "shore_mud",
+        "rough": "reeds",
+        "water": "black_water",
+        "obstacle": "wet_rock",
+        "obstacle_size": [
+          1.35,
+          0.95,
+          1.35
+        ],
+        "pillar": "wet_rock",
+        "sky": "hali_sky",
+        "background": [
+          0.05,
+          0.08,
+          0.1
+        ],
+        "ambient": [
+          0.44,
+          0.5,
+          0.6
+        ],
+        "ambient_energy": 0.7,
+        "fog": 0.02,
+        "fog_color": [
+          0.3,
+          0.4,
+          0.45
+        ],
+        "moon": {
+          "color": [
+            0.8,
+            0.72,
+            0.86
+          ],
+          "energy": 0.8,
+          "angle": [
+            -28,
+            170
+          ]
+        },
+        "lamps": [],
+        "props": []
+      },
+      "reveal": {
+        "monster": "aboleth",
+        "loss": "1/1d8",
+        "text": "The black water stands up. What lies under Hali has read every page that was ever drowned in it."
+      },
+      "foes": [
+        {
+          "monster": "aboleth",
+          "name": "The aboleth",
+          "pos": [
+            6,
+            1
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "skum",
+          "name": "Skum 1",
+          "pos": [
+            3,
+            6
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "skum",
+          "name": "Skum 2",
+          "pos": [
+            12,
+            6
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "skum",
+          "name": "Skum 3",
+          "pos": [
+            5,
+            9
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "skum",
+          "name": "Skum 4",
+          "pos": [
+            10,
+            8
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "skum",
+          "name": "Skum 5",
+          "pos": [
+            1,
+            7
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "skum",
+          "name": "Skum 6",
+          "pos": [
+            14,
+            7
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "skum",
+          "name": "Skum 7",
+          "pos": [
+            8,
+            10
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "skum",
+          "name": "Skum 8",
+          "pos": [
+            2,
+            12
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "skum",
+          "name": "Skum 9",
+          "pos": [
+            12,
+            12
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "skum",
+          "name": "Skum 10",
+          "pos": [
+            0,
+            9
+          ],
+          "ai": "melee"
+        }
+      ],
+      "ambience": {
+        "explore": "amb_lake",
+        "combat": "amb_combat"
+      }
+    },
+    "carcosa": {
+      "name": "Carcosa",
+      "intro": "Camilla: \"You, sir, should unmask.\" The Stranger: \"Indeed?\" Cassilda: \"Indeed it's time.\"",
+      "combat_banner": "THE MASQUERS TURN",
+      "quiet": "Music, somewhere behind the towers.",
+      "explore_hint": "Walk into the court of the masque: click the floor to walk there, or Space to walk on.",
+      "victory_line": "The masque is over. The towers are only towers.",
+      "defeat_line": "You take off your masks. There is nothing underneath.",
+      "map_entry": "the road from Hali",
+      "map_labels": [
+        [
+          7,
+          1,
+          "the court"
+        ]
+      ],
+      "acolyte_sprite": "masquer",
+      "layout": [
+        "################",
+        "#o............o#",
+        "#..==========..#",
+        "#..==========..#",
+        "#..==========..#",
+        "#o............o#",
+        "#..,..o..o..,..#",
+        "#..............#",
+        "#o..,......,..o#",
+        "#......,,......#",
+        "#..o........o..#",
+        "#..............#",
+        "#o.,........,.o#",
+        "#..............#",
+        "#..,..o..o..,..#",
+        "#..............#",
+        "#o............o#",
+        "#......,,......#",
+        "#..............#",
+        "###..........###"
+      ],
+      "explore_start": [
+        7,
+        19
+      ],
+      "formation": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "trigger_row": 13,
+      "set": {
+        "floor": "carcosa_paving",
+        "rough": "rubble",
+        "wall": "carcosa_wall",
+        "wall_low": "carcosa_wall",
+        "pillar": "carcosa_wall",
+        "raised": "carcosa_dais",
+        "raised_side": "carcosa_wall",
+        "wall_h": 8.0,
+        "sky": "carcosa_sky",
+        "acolyte_sprite": "masquer",
+        "background": [
+          0.18,
+          0.12,
+          0.22
+        ],
+        "ambient": [
+          0.62,
+          0.52,
+          0.66
+        ],
+        "ambient_energy": 0.75,
+        "fog": 0.026,
+        "fog_color": [
+          0.6,
+          0.46,
+          0.62
+        ],
+        "moon": {
+          "color": [
+            1.0,
+            0.8,
+            0.82
+          ],
+          "energy": 0.85,
+          "angle": [
+            -32,
+            200
+          ]
+        },
+        "lamps": [
+          [
+            3,
+            2,
+            2.3,
+            [
+              1.0,
+              0.7,
+              0.45
+            ],
+            1.6,
+            6.5
+          ],
+          [
+            12,
+            2,
+            2.3,
+            [
+              1.0,
+              0.7,
+              0.45
+            ],
+            1.6,
+            6.5
+          ],
+          [
+            3,
+            4,
+            2.3,
+            [
+              1.0,
+              0.7,
+              0.45
+            ],
+            1.4,
+            6.0
+          ],
+          [
+            12,
+            4,
+            2.3,
+            [
+              1.0,
+              0.7,
+              0.45
+            ],
+            1.4,
+            6.0
+          ]
+        ],
+        "props": [
+          {
+            "mat": "masque_drape",
+            "at": [
+              4.5,
+              0.6
+            ],
+            "size": [
+              3.0,
+              5.0,
+              0.15
+            ],
+            "y": 1.4,
+            "tall": true
+          },
+          {
+            "mat": "masque_drape",
+            "at": [
+              10.5,
+              0.6
+            ],
+            "size": [
+              3.0,
+              5.0,
+              0.15
+            ],
+            "y": 1.4,
+            "tall": true
+          },
+          {
+            "mat": "masque_drape",
+            "at": [
+              0.6,
+              9
+            ],
+            "size": [
+              0.15,
+              4.5,
+              3.0
+            ],
+            "y": 1.4,
+            "tall": true
+          },
+          {
+            "mat": "masque_drape",
+            "at": [
+              14.4,
+              9
+            ],
+            "size": [
+              0.15,
+              4.5,
+              3.0
+            ],
+            "y": 1.4,
+            "tall": true
+          }
+        ]
+      },
+      "reveal": {
+        "monster": "king_in_yellow",
+        "name": "The Stranger",
+        "loss": "1d4/2d8",
+        "mask_sprite": "masquer_1",
+        "text": "The Stranger: \"I wear no mask.\" Camilla, terrified: \"No mask? No mask!\""
+      },
+      "foes": [
+        {
+          "monster": "king_in_yellow",
+          "name": "The Stranger",
+          "pos": [
+            7,
+            3
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "herald",
+          "name": "Herald of the Sign 1",
+          "pos": [
+            4,
+            3
+          ],
+          "ai": "ranged"
+        },
+        {
+          "monster": "herald",
+          "name": "Herald of the Sign 2",
+          "pos": [
+            11,
+            3
+          ],
+          "ai": "ranged"
+        },
+        {
+          "monster": "chaos_beast",
+          "name": "The unmasked",
+          "pos": [
+            7,
+            7
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "cult_acolyte",
+          "name": "Masquer 1",
+          "pos": [
+            3,
+            9
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "cult_acolyte",
+          "name": "Masquer 2",
+          "pos": [
+            12,
+            9
+          ],
+          "ai": "melee"
+        },
+        {
+          "monster": "cult_acolyte",
+          "name": "Masquer 3",
+          "pos": [
+            7,
+            11
+          ],
+          "ai": "ranged"
+        },
+        {
+          "monster": "chaos_beast",
+          "name": "The unmasked 2",
+          "pos": [
+            10,
+            11
+          ],
+          "ai": "melee"
+        }
+      ],
+      "ambience": {
+        "explore": "amb_carcosa",
+        "combat": "amb_combat"
+      }
+    }
+  }
+}

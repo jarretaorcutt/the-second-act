@@ -1,0 +1,54 @@
+THE SECOND ACT: OPEN GAME CONTENT AND PRODUCT IDENTITY
+
+This game uses rules from the System Reference Document 3.5 and from Unearthed
+Arcana under the Open Game License 1.0a. The license, with its Section 15
+copyright notice, is in OGL-1.0a.txt beside this file.
+
+OPEN GAME CONTENT
+
+As Section 8 of the license requires, this is the Open Game Content in the game:
+
+* The game mechanics and rules data in the data files classes.json,
+  conditions.json, equipment.json, feats.json, items.json, monsters.json,
+  powers.json, races.json and spells.json: the statistics, numbers, formulas,
+  rules text and the names of spells, feats, equipment and SRD monsters drawn
+  from the System Reference Document 3.5.
+* The Sanity rules drawn from Unearthed Arcana.
+* This game's changes and additions to those rules, including the house rules
+  in house_rules.json and the game statistics of the blessings and wards in
+  omens.json (not their names or text), and the rules statistics of the cult acolyte, the
+  herald and the King in Yellow (their game statistics only).
+
+PRODUCT IDENTITY
+
+Under Section 1(e) of the license, the following is Product Identity and is
+not Open Game Content:
+
+* The name "The Second Act" and any logos, title treatment and trade dress.
+* The story, plots, settings, dialogue and other narrative text, including the
+  six chapters of the campaign, the text in campaign.json, encounters.json and
+  heroes.json, and the story bible (docs/STORY.md).
+* The characters the Warden, the Archivist and the Understudy, their names,
+  backstories and likenesses, and the names, descriptions and likenesses of
+  original creatures, including the cult acolytes, the Herald of the Sign and
+  this game's portrayal of the King in Yellow (the figure itself is Chambers'
+  and in the public domain).
+* All artwork, pixel art, sprites, textures, animation, visual effects, sound
+  and music, and the data and code that generate them (including fx.json and
+  sounds.json).
+* The design of the game's Yellow Sign.
+
+PUBLIC DOMAIN SOURCES
+
+Hastur, Carcosa, the Lake of Hali, the King in Yellow, the Stranger, Cassilda
+and Camilla, Mr. Wilde, Hawberk, the church of St. Barnabe and the churchyard
+watchman come from Robert W. Chambers' "The King in Yellow" (1895), which is in
+the public domain; "Cassilda's Song" is quoted from it. Carcosa and Hastur first
+appear in Ambrose Bierce's "An Inhabitant of Carcosa" (1886) and "Haita the
+Shepherd" (1891), also in the public domain. No third-party trademarks are
+used.
+
+PROGRAM CODE
+
+The game's program code is not Open Game Content and is not covered by the
+Open Game License.

@@ -1,0 +1,28 @@
+{
+  "_provenance": {
+    "source": "Original design decisions for the slice (the board's recommendations). Each entry departs from or fills a gap in the SRD.",
+    "license_key": "original",
+    "verified": true,
+    "note": "Every place the game decides something a human Dungeon Master would normally decide belongs here, so it is visible, testable and reviewable."
+  },
+  "rules": {
+    "party_size": 3,
+    "first_level_hp": "max",
+    "hp_after_first_level": "average_rounded_up",
+    "level_ability_increases": "Each +1 (at 4th and 8th) first covers an unmet feat prerequisite of the chosen style, otherwise goes to the style's primary ability.",
+    "feat_prerequisites_use": "scores before magic items",
+    "skill_points_use": "Intelligence after race, before level increases and items",
+    "spellbook_capacity": "Free spells only: (3 + Int modifier at 1st level) first-level spells, then 2 per wizard level. No purchased or copied spells in the slice.",
+    "dodge_feat": "Applies against one designated opponent; not part of general AC.",
+    "spell_sanity_cost": { "mode": "mythos_only", "tier": "spell_level", "reason": "At the gentlest Unearthed Arcana tier a 10th-level wizard's full day of spells costs about 43 Sanity, which would make the class unplayable. Only spells marked 'mythos' cost Sanity." },
+    "sanity": {
+      "start": "wisdom_x5",
+      "start_uses": "Wisdom after race and level increases, before magic items",
+      "max": "99_minus_forbidden_lore_ranks",
+      "check": "d100 at or under current Sanity succeeds",
+      "temporary_insanity": { "trigger": "single episode loss >= half Wisdom score", "save": "will", "dc": 15, "verified": false },
+      "indefinite_insanity_fraction_per_hour": 0.2,
+      "permanent_at": -10
+    }
+  }
+}

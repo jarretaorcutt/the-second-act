@@ -1,0 +1,683 @@
+{
+ "_about": "How the fight looks and sounds, keyed by what happens (element, area shape, weapon kind, damage type, condition keys), never by a spell's name. Colours are palette names from art/pal.gd; sounds are cues in sounds.json; particles are presets below. See data/FX.md.",
+ "elements": {
+  "fire": {
+   "color": "FIRE3",
+   "core": "FIRE4",
+   "light": [
+    1.0,
+    0.55,
+    0.2
+   ],
+   "particles": "embers",
+   "projectile": "bead",
+   "cast": "cast_fire",
+   "travel": "ray_fire",
+   "impact": "impact_fire",
+   "area": "boom"
+  },
+  "cold": {
+   "color": "COLD1",
+   "core": "COLD2",
+   "light": [
+    0.5,
+    0.8,
+    1.0
+   ],
+   "particles": "frost",
+   "projectile": "shard",
+   "cast": "cast_cold",
+   "travel": "ray_cold",
+   "impact": "shatter",
+   "area": "frost_spray"
+  },
+  "electricity": {
+   "color": "BLUE3",
+   "core": "STEEL4",
+   "light": [
+    0.75,
+    0.85,
+    1.0
+   ],
+   "particles": "sparks",
+   "projectile": "spark",
+   "cast": "cast_electricity",
+   "travel": "crackle",
+   "impact": "crackle",
+   "area": "zap"
+  },
+  "acid": {
+   "color": "GREEN3",
+   "core": "TEAL2",
+   "light": [
+    0.5,
+    0.9,
+    0.3
+   ],
+   "particles": "droplets",
+   "projectile": "glob",
+   "cast": "cast",
+   "travel": "ray_acid",
+   "impact": "hiss",
+   "area": "hiss"
+  },
+  "force": {
+   "color": "PURP3",
+   "core": "BONE",
+   "light": [
+    0.7,
+    0.5,
+    1.0
+   ],
+   "particles": "motes",
+   "projectile": "dart",
+   "cast": "cast",
+   "travel": "missile",
+   "impact": "impact_force",
+   "area": "impact_force"
+  },
+  "sonic": {
+   "color": "BONE",
+   "core": "STEEL4",
+   "light": [
+    1.0,
+    0.95,
+    0.8
+   ],
+   "particles": "motes",
+   "projectile": "spark",
+   "cast": "cast",
+   "travel": "crackle",
+   "impact": "impact_force",
+   "area": "impact_force"
+  },
+  "mind": {
+   "color": "PURP2",
+   "core": "PURP3",
+   "light": [
+    0.6,
+    0.3,
+    0.9
+   ],
+   "particles": "wisps",
+   "projectile": "orb",
+   "cast": "cast_dark",
+   "travel": "panic",
+   "impact": "panic",
+   "area": "moan",
+   "shake": 0.35
+  },
+  "shadow": {
+   "color": "SHADOW",
+   "core": "DUSK",
+   "light": [
+    0.2,
+    0.1,
+    0.3
+   ],
+   "particles": "smoke",
+   "projectile": "orb",
+   "cast": "shadow",
+   "travel": "shadow",
+   "impact": "shadow",
+   "area": "shadow"
+  },
+  "arcane": {
+   "color": "PURP3",
+   "core": "BONE",
+   "light": [
+    0.7,
+    0.5,
+    1.0
+   ],
+   "particles": "motes",
+   "projectile": "orb",
+   "cast": "cast",
+   "travel": "missile",
+   "impact": "impact_force",
+   "area": "impact_force"
+  }
+ },
+ "shapes": {
+  "burst": {
+   "style": "explode",
+   "shake": 0.3
+  },
+  "spread": {
+   "style": "explode",
+   "shake": 0.3
+  },
+  "cylinder": {
+   "style": "fall",
+   "particles": "hail",
+   "sound": "hail",
+   "shake": 0.2
+  },
+  "cone": {
+   "style": "spray",
+   "particles": "spray",
+   "shake": 0.15
+  },
+  "line": {
+   "style": "bolt",
+   "shake": 0.3
+  },
+  "self": {
+   "style": "ring",
+   "shake": 0.35
+  }
+ },
+ "weapons": {
+  "melee": {
+   "slashing": "swing_slash",
+   "piercing": "swing_stab",
+   "bludgeoning": "swing_blunt",
+   "default": "swing_slash"
+  },
+  "natural": {
+   "bite": "bite",
+   "claw": "claw",
+   "tentacle": "lash",
+   "tail": "lash",
+   "slam": "swing_blunt",
+   "default": "swing_blunt"
+  },
+  "bow": {
+   "fire": "bow",
+   "travel": "arrow_fly",
+   "projectile": "arrow"
+  },
+  "crossbow": {
+   "fire": "crossbow",
+   "travel": "arrow_fly",
+   "projectile": "arrow"
+  },
+  "thrown": {
+   "fire": "swing_stab",
+   "travel": "arrow_fly",
+   "projectile": "arrow"
+  }
+ },
+ "hits": {
+  "hit": "hit",
+  "crit": "crit",
+  "miss": "miss",
+  "concealed": "shadow",
+  "image": "image_pop",
+  "no_damage": "hit_armor",
+  "hurt_party": "hurt_hero"
+ },
+ "blood": {
+  "humanoid": "VEL3",
+  "undead": "MOLD2",
+  "aberration": "PURP1",
+  "outsider": "FIRE1",
+  "default": "VEL3"
+ },
+ "bodies": {
+  "step": "step",
+  "fly": "flap",
+  "fall": "fall",
+  "death_foes": "death_foe",
+  "down_party": "down_hero"
+ },
+ "lasting": {
+  "buff": "buff",
+  "harm": "panic",
+  "ended": "buff_end"
+ },
+ "auras": [
+  {
+   "key": "no_actions",
+   "particles": "aura_frost",
+   "color": "COLD2",
+   "sound": "paralyze",
+   "tint": [
+    0.75,
+    0.85,
+    1.0,
+    1.0
+   ],
+   "freeze": true
+  },
+  {
+   "key": "flee",
+   "particles": "aura_wisps",
+   "color": "PURP3",
+   "sound": "panic",
+   "tremble": true
+  },
+  {
+   "key": "invisible",
+   "particles": "aura_shimmer",
+   "color": "MIST",
+   "sound": "invisible"
+  },
+  {
+   "key": "miss_chance",
+   "particles": "aura_smoke",
+   "color": "SHADOW",
+   "sound": "shadow"
+  },
+  {
+   "key": "extra_attack",
+   "particles": "aura_trail",
+   "color": "BRASS4"
+  },
+  {
+   "key": "images",
+   "particles": "aura_motes",
+   "color": "PURP3",
+   "echo": true
+  },
+  {
+   "key": "absorb",
+   "particles": "aura_stone",
+   "color": "SLATE3"
+  }
+ ],
+ "moments": {
+  "turn": "turn",
+  "reveal": "reveal",
+  "combat": "combat_start",
+  "victory": "victory",
+  "defeat": "defeat"
+ },
+ "ambience": {
+  "explore": "amb_house",
+  "combat": "amb_combat"
+ },
+ "ui": {
+  "click": "ui_click",
+  "open": "ui_open",
+  "invalid": "ui_invalid"
+ },
+ "projectiles": {
+  "bead": {
+   "size": 4,
+   "speed": 20,
+   "arc": 1.2,
+   "trail": "embers"
+  },
+  "shard": {
+   "size": 3,
+   "speed": 26,
+   "arc": 0.0,
+   "trail": "frost"
+  },
+  "spark": {
+   "size": 2,
+   "speed": 34,
+   "arc": 0.0,
+   "trail": "sparks"
+  },
+  "glob": {
+   "size": 3,
+   "speed": 16,
+   "arc": 0.6,
+   "trail": "droplets"
+  },
+  "dart": {
+   "size": 4,
+   "speed": 18,
+   "arc": 0.8,
+   "trail": "motes",
+   "wobble": 0.7
+  },
+  "orb": {
+   "size": 3,
+   "speed": 12,
+   "arc": 0.3,
+   "trail": "motes"
+  },
+  "arrow": {
+   "size": 2,
+   "length": 0.55,
+   "speed": 40,
+   "arc": 0.3
+  }
+ },
+ "particles": {
+  "embers": {
+   "amount": 40,
+   "life": 0.9,
+   "speed": [
+    1,
+    4
+   ],
+   "spread": 180,
+   "gravity": [
+    0,
+    2.5,
+    0
+   ],
+   "size": [
+    2,
+    3
+   ],
+   "damping": 2
+  },
+  "frost": {
+   "amount": 40,
+   "life": 0.8,
+   "speed": [
+    1,
+    3
+   ],
+   "spread": 180,
+   "gravity": [
+    0,
+    -4,
+    0
+   ],
+   "size": [
+    2,
+    3
+   ],
+   "damping": 1
+  },
+  "sparks": {
+   "amount": 50,
+   "life": 0.35,
+   "speed": [
+    4,
+    9
+   ],
+   "spread": 180,
+   "gravity": [
+    0,
+    -6,
+    0
+   ],
+   "size": [
+    2,
+    3
+   ],
+   "damping": 4
+  },
+  "droplets": {
+   "amount": 30,
+   "life": 0.7,
+   "speed": [
+    1,
+    3
+   ],
+   "spread": 70,
+   "dir": [
+    0,
+    1,
+    0
+   ],
+   "gravity": [
+    0,
+    -9,
+    0
+   ],
+   "size": [
+    2,
+    2
+   ]
+  },
+  "motes": {
+   "amount": 24,
+   "life": 0.8,
+   "speed": [
+    0.3,
+    1.2
+   ],
+   "spread": 180,
+   "gravity": [
+    0,
+    1.2,
+    0
+   ],
+   "size": [
+    2,
+    2
+   ]
+  },
+  "wisps": {
+   "amount": 30,
+   "life": 1.4,
+   "speed": [
+    0.5,
+    1.5
+   ],
+   "spread": 180,
+   "gravity": [
+    0,
+    0.8,
+    0
+   ],
+   "size": [
+    2,
+    3
+   ],
+   "damping": 1
+  },
+  "smoke": {
+   "amount": 26,
+   "life": 1.2,
+   "speed": [
+    0.3,
+    1
+   ],
+   "spread": 180,
+   "gravity": [
+    0,
+    1,
+    0
+   ],
+   "size": [
+    3,
+    5
+   ]
+  },
+  "dust": {
+   "amount": 18,
+   "life": 0.6,
+   "speed": [
+    0.5,
+    2
+   ],
+   "spread": 80,
+   "dir": [
+    0,
+    1,
+    0
+   ],
+   "gravity": [
+    0,
+    -3,
+    0
+   ],
+   "size": [
+    2,
+    3
+   ]
+  },
+  "blood": {
+   "amount": 20,
+   "life": 0.45,
+   "speed": [
+    1.5,
+    3.5
+   ],
+   "spread": 50,
+   "gravity": [
+    0,
+    -12,
+    0
+   ],
+   "size": [
+    2,
+    3
+   ]
+  },
+  "hail": {
+   "amount": 70,
+   "life": 0.6,
+   "speed": [
+    6,
+    9
+   ],
+   "spread": 6,
+   "dir": [
+    0,
+    -1,
+    0
+   ],
+   "gravity": [
+    0,
+    -12,
+    0
+   ],
+   "size": [
+    2,
+    2
+   ]
+  },
+  "spray": {
+   "amount": 90,
+   "life": 0.5,
+   "speed": [
+    10,
+    14
+   ],
+   "spread": 40,
+   "size": [
+    2,
+    4
+   ],
+   "damping": 6
+  },
+  "aura_wisps": {
+   "amount": 12,
+   "life": 1.2,
+   "speed": [
+    0.2,
+    0.5
+   ],
+   "spread": 180,
+   "gravity": [
+    0,
+    0.6,
+    0
+   ],
+   "size": [
+    2,
+    3
+   ],
+   "radius": 0.45
+  },
+  "aura_frost": {
+   "amount": 14,
+   "life": 1.0,
+   "speed": [
+    0.05,
+    0.15
+   ],
+   "spread": 180,
+   "gravity": [
+    0,
+    -0.3,
+    0
+   ],
+   "size": [
+    2,
+    2
+   ],
+   "radius": 0.45
+  },
+  "aura_trail": {
+   "amount": 14,
+   "life": 0.5,
+   "speed": [
+    0.5,
+    1.2
+   ],
+   "spread": 20,
+   "dir": [
+    0,
+    1,
+    0
+   ],
+   "size": [
+    2,
+    2
+   ],
+   "radius": 0.35
+  },
+  "aura_shimmer": {
+   "amount": 12,
+   "life": 0.8,
+   "speed": [
+    0.1,
+    0.3
+   ],
+   "spread": 180,
+   "size": [
+    2,
+    2
+   ],
+   "radius": 0.45
+  },
+  "aura_smoke": {
+   "amount": 12,
+   "life": 1.4,
+   "speed": [
+    0.1,
+    0.3
+   ],
+   "spread": 180,
+   "gravity": [
+    0,
+    0.4,
+    0
+   ],
+   "size": [
+    3,
+    4
+   ],
+   "radius": 0.5
+  },
+  "aura_motes": {
+   "amount": 12,
+   "life": 1.0,
+   "speed": [
+    0.1,
+    0.4
+   ],
+   "spread": 180,
+   "gravity": [
+    0,
+    0.5,
+    0
+   ],
+   "size": [
+    2,
+    3
+   ],
+   "radius": 0.45
+  },
+  "aura_stone": {
+   "amount": 12,
+   "life": 1.0,
+   "speed": [
+    0.05,
+    0.2
+   ],
+   "spread": 180,
+   "gravity": [
+    0,
+    -1,
+    0
+   ],
+   "size": [
+    2,
+    2
+   ],
+   "radius": 0.4
+  }
+ }
+}

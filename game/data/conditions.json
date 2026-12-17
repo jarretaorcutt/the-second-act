@@ -1,0 +1,131 @@
+{
+  "_provenance": {
+    "source": "System Reference Document 3.5 (Open Game Content), Conditions Summary",
+    "license_key": "srd35",
+    "verified": false,
+    "note": "Each condition is a set of effect keys from data/POWERS.md. ai_weight is the AI's rough guess of how many hit points of harm a round of the condition is worth. 'not_modeled' lists what the engine does not do yet. 'summary' is the player-facing line."
+  },
+  "conditions": {
+    "panicked": {
+      "name": "Panicked",
+      "saves": {
+        "all": -2
+      },
+      "flee": true,
+      "ai_weight": 15,
+      "source": "SRD 3.5, Conditions Summary, Panicked",
+      "not_modeled": "Dropping held items; -2 on skill and ability checks; using abilities to flee; cowering when cornered.",
+      "summary": "Flees from the source of its fear; -2 on saves."
+    },
+    "paralyzed": {
+      "name": "Paralyzed",
+      "no_actions": true,
+      "helpless": true,
+      "ai_weight": 30,
+      "source": "SRD 3.5, Conditions Summary, Paralyzed and Helpless",
+      "not_modeled": "Coup de grace; flying creatures falling; swimmers drowning.",
+      "summary": "Cannot move or act; helpless (Dexterity 0, melee attacks +4)."
+    },
+    "blinded": {
+      "name": "Blinded",
+      "blind": true,
+      "ai_weight": 12,
+      "summary": "Every opponent has total concealment (50% miss chance) against it; it loses its Dexterity bonus to AC; half speed.",
+      "source": "SRD 3.5, Conditions Summary, Blinded",
+      "not_modeled": "The SRD's -2 to AC is played as the +2 an attacker it cannot see gets (the same number); -4 on Strength- and Dexterity-based skill checks; Search, Spot and reading."
+    },
+    "confused": {
+      "name": "Confused",
+      "confused": true,
+      "ai_weight": 14,
+      "summary": "Rolls d% each turn: attack the one who confused it, act normally, babble, flee, or attack the nearest creature.",
+      "source": "SRD 3.5, Conditions Summary, Confused; Spells, Confusion",
+      "not_modeled": "Attacks of opportunity against a creature it is already devoted to attacking (it makes none at all)."
+    },
+    "mad": {
+      "name": "Temporarily insane",
+      "confused": true,
+      "ai_weight": 14,
+      "summary": "A short spell of madness: acts as if confused (d% each turn).",
+      "source": "Unearthed Arcana, Sanity (Open Game Content): short-term temporary insanity, 1d10+4 rounds",
+      "not_modeled": "The short-term temporary insanity table (fainting, screaming fits, phobias and so on): every result is played as confusion's behaviour roll."
+    },
+    "dazed": {
+      "name": "Dazed",
+      "no_actions": true,
+      "ai_weight": 10,
+      "summary": "Can take no actions, but is not helpless.",
+      "source": "SRD 3.5, Conditions Summary, Dazed"
+    },
+    "halted": {
+      "name": "Halted",
+      "no_actions": true,
+      "ai_weight": 10,
+      "summary": "Stands in place and takes no actions, but is not helpless (command: halt).",
+      "source": "SRD 3.5, Spells, Command (halt)"
+    },
+    "fascinated": {
+      "name": "Fascinated",
+      "no_actions": true,
+      "ends_on_harm": true,
+      "ai_weight": 6,
+      "summary": "Stands entranced, taking no actions; being attacked or hurt breaks the spell.",
+      "source": "SRD 3.5, Conditions Summary, Fascinated",
+      "not_modeled": "A new save against a potential threat (an enemy coming closer); an ally shaking it free as a standard action; -4 on reactive skill checks."
+    },
+    "sickened": {
+      "name": "Sickened",
+      "attack": -2,
+      "damage": -2,
+      "saves": {
+        "all": -2
+      },
+      "ai_weight": 4,
+      "summary": "-2 on attack rolls, weapon damage and saving throws.",
+      "source": "SRD 3.5, Conditions Summary, Sickened",
+      "not_modeled": "-2 on skill and ability checks."
+    },
+    "shaken": {
+      "name": "Shaken",
+      "attack": -2,
+      "saves": {
+        "all": -2
+      },
+      "ai_weight": 3,
+      "summary": "-2 on attack rolls and saving throws.",
+      "source": "SRD 3.5, Conditions Summary, Shaken",
+      "not_modeled": "-2 on skill and ability checks."
+    },
+    "dominated": {
+      "name": "Dominated",
+      "dominated": true,
+      "ai_weight": 40,
+      "summary": "Fights for whoever dominated it. Each turn it is made to fight its friends it gets a new Will save at +2.",
+      "source": "SRD 3.5, Spells, Dominate Person; Monsters, Aboleth (enslave)",
+      "not_modeled": "Orders other than fighting; protection from evil suppressing the control."
+    },
+    "corporeal_instability": {
+      "name": "Amorphous",
+      "no_attacks": true,
+      "no_spells": true,
+      "items_useless": true,
+      "ability": {
+        "dex": -4
+      },
+      "speed_quarter": true,
+      "speed_max": 10,
+      "drain": {
+        "wis": 1
+      },
+      "recover_check": {
+        "ability": "cha",
+        "dc": 15,
+        "regain_rounds": 10
+      },
+      "ai_weight": 25,
+      "summary": "A spongy, boiling mass: no armor, rings or other items, Dexterity -4, speed 10 ft, no spells or attacks; loses 1 Wisdom a round. Each turn it spends its standard action on a Charisma check (DC 15) to hold its shape for 1 minute.",
+      "source": "SRD 3.5, Monsters, Chaos Beast (corporeal instability)",
+      "not_modeled": "Attacking blindly (friend or foe, -4, 50% miss): the victim's standard action always goes to the Charisma check instead; becoming a chaos beast at Wisdom 0; restoration, heal or greater restoration curing it; stoneskin fixing its form."
+    }
+  }
+}

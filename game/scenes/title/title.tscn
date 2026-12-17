@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/title/title.gd" id="1_title"]
+
+[node name="Title" type="Control"]
+offset_right = 960.0
+offset_bottom = 540.0
+script = ExtResource("1_title")

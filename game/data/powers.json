@@ -1,0 +1,533 @@
+{
+  "_provenance": {
+    "source": "System Reference Document 3.5 (Open Game Content), Monsters and Spells; the herald's and the King in Yellow's abilities are original, built on SRD rules",
+    "license_key": "srd35",
+    "verified": false,
+    "note": "Monster abilities that act on their own, and spells from class lists other than the wizard's (kind \"spell\", cast from prepared slots), written in the building blocks of data/POWERS.md. Abilities that only modify an attack are 'on_hit' riders on the attack in monsters.json instead. 'summary' is the player-facing line."
+  },
+  "powers": {
+    "moan_fear": {
+      "name": "Moan (fear)",
+      "kind": "ex",
+      "descriptors": [
+        "fear",
+        "mind-affecting"
+      ],
+      "source": "SRD 3.5, Monsters, Cloaker",
+      "text": "{user} moans, too low to hear, and the room fills with dread.",
+      "use": {
+        "target": {
+          "kind": "area",
+          "aim": "self",
+          "affects": "others",
+          "exclude_same_kind": true
+        },
+        "area": {
+          "radius_ft": 30
+        },
+        "dc": 15,
+        "element": "mind",
+        "steps": [
+          {
+            "do": "effect",
+            "condition": "panicked",
+            "rounds": 2,
+            "save": "will_negates",
+            "immune_on_save": true,
+            "skip_if": "panicked"
+          }
+        ]
+      },
+      "rulings": [
+        "Used as a standard action in place of attacking.",
+        "Everyone within 30 ft is affected, the cloaker's own allies included; other cloakers are left out, as in the first build (confirm against the SRD text).",
+        "Hearing is assumed: deafness is not modeled."
+      ],
+      "summary": "Everyone within 30 ft: Will DC 15 or panicked for 2 rounds."
+    },
+    "shadow_shift": {
+      "name": "Shadow shift (obscure vision)",
+      "kind": "su",
+      "source": "SRD 3.5, Monsters, Cloaker",
+      "text": "{user} pulls the shadows around itself.",
+      "use": {
+        "target": {
+          "kind": "self"
+        },
+        "element": "shadow",
+        "steps": [
+          {
+            "do": "effect",
+            "id": "obscure_vision",
+            "name": "Shadow shift",
+            "mods": {
+              "miss_chance": 20
+            },
+            "rounds": "1d4"
+          }
+        ]
+      },
+      "rulings": [
+        "No action is given, so it takes a standard action, the default for supernatural abilities.",
+        "It works only in shadowy areas; the playhouse is dark throughout.",
+        "Dancing images and silent image, the other two shadow shift effects, are not built yet."
+      ],
+      "summary": "Shadows hide it: 20% miss chance for 1d4 rounds."
+    },
+    "stench": {
+      "name": "Stench",
+      "kind": "ex",
+      "source": "SRD 3.5, Monsters, Ghoul (ghast)",
+      "summary": "Living creatures within 10 ft: Fortitude DC 15 or sickened for 1d6+4 minutes. One save is enough for the fight.",
+      "use": {
+        "trigger": "aura",
+        "target": {
+          "kind": "area",
+          "aim": "self",
+          "affects": "others"
+        },
+        "area": {
+          "radius_ft": 10
+        },
+        "dc": 15,
+        "element": "shadow",
+        "steps": [
+          {
+            "do": "effect",
+            "condition": "sickened",
+            "rounds": {
+              "dice": "1d6",
+              "base": 4,
+              "times": 10
+            },
+            "save": "fort_negates",
+            "immune_on_save": true,
+            "living_only": true,
+            "skip_if": "sickened"
+          }
+        ]
+      },
+      "rulings": [
+        "An aura: it reaches a creature as that creature's turn starts, if it is within 10 ft of the ghast.",
+        "A creature that saves is immune to this ghast's stench for 24 hours, so for the rest of the fight.",
+        "Immunity or resistance to poison is not modeled; delay poison and neutralize poison are not built."
+      ]
+    },
+    "gibbering": {
+      "name": "Gibbering",
+      "kind": "su",
+      "descriptors": [
+        "mind-affecting",
+        "sonic"
+      ],
+      "source": "SRD 3.5, Monsters, Gibbering Mouther",
+      "summary": "All creatures but mouthers within 60 ft: Will DC 13 or confused for 1d2 rounds. One save is enough for the fight.",
+      "use": {
+        "trigger": "aura",
+        "action": "free",
+        "target": {
+          "kind": "area",
+          "aim": "self",
+          "affects": "others",
+          "exclude_same_kind": true
+        },
+        "area": {
+          "radius_ft": 60
+        },
+        "dc": 13,
+        "element": "sonic",
+        "steps": [
+          {
+            "do": "effect",
+            "condition": "confused",
+            "rounds": "1d2",
+            "save": "will_negates",
+            "immune_on_save": true,
+            "skip_if": "confused"
+          }
+        ]
+      },
+      "rulings": [
+        "A free action it takes every round: as an aura, it reaches each creature as that creature's turn starts. It stops while the mouther cannot act.",
+        "Its own allies are caught too, as in the SRD; only other mouthers are left out.",
+        "A creature that saves is immune to this mouther's gibbering for 24 hours, so for the rest of the fight.",
+        "The 60-ft spread does not yet flow around corners; deafness is not modeled."
+      ]
+    },
+    "spittle": {
+      "name": "Spittle",
+      "kind": "ex",
+      "source": "SRD 3.5, Monsters, Gibbering Mouther",
+      "summary": "A free action each round: ranged touch +4 against one foe within 30 ft, 1d4 acid, and Fortitude DC 18 or blinded for 1d4 rounds.",
+      "text": "{user} spits a stream of acid.",
+      "use": {
+        "action": "free",
+        "range": "30 ft",
+        "target": {
+          "kind": "creature",
+          "who": "enemy"
+        },
+        "dc": 18,
+        "element": "acid",
+        "steps": [
+          {
+            "do": "touch_attack",
+            "touch": "ranged",
+            "dice": "1d4",
+            "type": "acid",
+            "bonus": 4
+          },
+          {
+            "do": "effect",
+            "condition": "blinded",
+            "rounds": "1d4",
+            "save": "fort_negates",
+            "if": "hit"
+          }
+        ]
+      },
+      "rulings": [
+        "Used before the mouther's other actions, once a turn.",
+        "Eyeless creatures are immune to the blinding; no hero is eyeless."
+      ]
+    },
+    "enslave": {
+      "name": "Enslave",
+      "kind": "su",
+      "descriptors": [
+        "mind-affecting",
+        "compulsion"
+      ],
+      "source": "SRD 3.5, Monsters, Aboleth; Spells, Dominate Person",
+      "summary": "Three times a day: one living creature within 30 ft, Will DC 17 or it fights for the aboleth until the aboleth dies or it breaks free (a new save at +2 each turn it is made to fight its friends).",
+      "text": "{user} speaks without sound, and a mind goes under like a stone in deep water.",
+      "use": {
+        "uses_per_day": 3,
+        "range": "30 ft",
+        "target": {
+          "kind": "creature",
+          "who": "enemy"
+        },
+        "dc": 17,
+        "element": "mind",
+        "steps": [
+          {
+            "do": "effect",
+            "condition": "dominated",
+            "rounds": 14400,
+            "save": "will_negates",
+            "living_only": true,
+            "repeat_save": true,
+            "repeat_bonus": 2,
+            "repeat_free": true
+          }
+        ]
+      },
+      "rulings": [
+        "The slave changes sides: it acts on the aboleth's side's turn order with the AI, and the player cannot control it.",
+        "Dominate person: a subject forced to act against its nature gets a new save at +2. Attacking its friends is against its nature, so it saves at the start of each of its turns; the save costs no action.",
+        "The control breaks if the aboleth dies (or falls), or if the slave falls. Remove curse and the 24-hour save are outside the fight.",
+        "A dominated hero counts for neither side when the battle checks for victory or defeat.",
+        "Protection from evil is not run in fights yet, so it cannot block the control."
+      ]
+    },
+    "hypnotic_pattern": {
+      "name": "Hypnotic pattern",
+      "kind": "sp",
+      "descriptors": [
+        "mind-affecting",
+        "pattern"
+      ],
+      "source": "SRD 3.5, Monsters, Aboleth (psionics, caster level 16); Spells, Hypnotic Pattern",
+      "summary": "Shifting lights in a 10-ft spread: 2d4+10 Hit Dice of creatures, fewest first, Will DC 15 or fascinated for 3 rounds.",
+      "text": "{user} turns the air into a slow, shifting pattern of light.",
+      "use": {
+        "range": "medium",
+        "target": {
+          "kind": "area",
+          "aim": "corner",
+          "sight": true,
+          "hd_budget": "2d4+10"
+        },
+        "area": {
+          "shape": "spread",
+          "radius_ft": 10
+        },
+        "dc": 15,
+        "element": "mind",
+        "steps": [
+          {
+            "do": "effect",
+            "condition": "fascinated",
+            "rounds": 3,
+            "save": "will_negates"
+          }
+        ]
+      },
+      "rulings": [
+        "2d4 + caster level (at most 10) Hit Dice of creatures, fewest Hit Dice first, nearest the centre among equals; Hit Dice left over that cannot cover the next creature are wasted.",
+        "Concentration + 2 rounds is played as 3 rounds that need no concentration.",
+        "Being attacked breaks the fascination; a potential threat's new save and an ally shaking it free are not modeled.",
+        "Sightless (blinded) creatures are not affected. Allies in the area are caught as well."
+      ]
+    },
+    "command": {
+      "name": "Command",
+      "kind": "spell",
+      "level": 1,
+      "list": "cleric",
+      "school": "enchantment",
+      "descriptors": [
+        "language-dependent",
+        "mind-affecting"
+      ],
+      "source": "SRD 3.5, Spells, Command",
+      "summary": "One living creature within close range: Will save or it halts, taking no actions for 1 round.",
+      "use": {
+        "range": "close",
+        "target": {
+          "kind": "creature",
+          "who": "enemy"
+        },
+        "element": "mind",
+        "steps": [
+          {
+            "do": "effect",
+            "condition": "halted",
+            "rounds": 1,
+            "save": "will_negates",
+            "living_only": true
+          }
+        ]
+      },
+      "rulings": [
+        "Always the halt command, the one that matters in a fight; approach, drop, fall and flee are not offered.",
+        "A shared language is assumed."
+      ]
+    },
+    "doom": {
+      "name": "Doom",
+      "kind": "spell",
+      "level": 1,
+      "list": "cleric",
+      "school": "necromancy",
+      "descriptors": [
+        "fear",
+        "mind-affecting"
+      ],
+      "source": "SRD 3.5, Spells, Doom",
+      "summary": "One living creature within medium range: Will save or shaken (-2 on attacks and saves) for 1 minute per level.",
+      "use": {
+        "range": "medium",
+        "target": {
+          "kind": "creature",
+          "who": "enemy"
+        },
+        "element": "mind",
+        "steps": [
+          {
+            "do": "effect",
+            "condition": "shaken",
+            "rounds": {
+              "per_level": 10
+            },
+            "save": "will_negates",
+            "living_only": true,
+            "skip_if": "shaken"
+          }
+        ]
+      }
+    },
+    "cleric_hold_person": {
+      "name": "Hold Person",
+      "kind": "spell",
+      "level": 2,
+      "list": "cleric",
+      "school": "enchantment",
+      "descriptors": [
+        "mind-affecting"
+      ],
+      "source": "SRD 3.5, Spells, Hold Person (cleric list, 2nd level)",
+      "summary": "One humanoid within medium range: Will save or paralyzed for 1 round per level; a new save each turn takes the whole turn.",
+      "use": {
+        "range": "medium",
+        "target": {
+          "kind": "creature",
+          "who": "enemy",
+          "types": [
+            "humanoid"
+          ]
+        },
+        "element": "mind",
+        "steps": [
+          {
+            "do": "effect",
+            "condition": "paralyzed",
+            "rounds": {
+              "per_level": 1
+            },
+            "save": "will_negates",
+            "repeat_save": true
+          }
+        ]
+      },
+      "rulings": [
+        "The same spell as the wizard's hold person (data/spells.json), at the cleric list's level 2.",
+        "The new save each round takes the subject's whole turn, as the SRD's full-round action."
+      ]
+    },
+    "touch_of_madness": {
+      "name": "Touch of Madness",
+      "kind": "spell",
+      "level": 2,
+      "list": "madness domain",
+      "school": "enchantment",
+      "descriptors": [
+        "mind-affecting",
+        "compulsion"
+      ],
+      "source": "SRD 3.5, Divine Domains and Spells, Touch of Madness",
+      "summary": "A melee touch attack; on a hit, Will save or dazed (no actions) for 1 round per level.",
+      "use": {
+        "range": "touch",
+        "target": {
+          "kind": "creature",
+          "who": "enemy"
+        },
+        "element": "mind",
+        "steps": [
+          {
+            "do": "touch_attack",
+            "touch": "melee",
+            "dice": "0"
+          },
+          {
+            "do": "effect",
+            "condition": "dazed",
+            "rounds": {
+              "per_level": 1
+            },
+            "save": "will_negates",
+            "if": "hit",
+            "living_only": true
+          }
+        ]
+      }
+    },
+    "blindness_deafness": {
+      "name": "Blindness/Deafness",
+      "kind": "spell",
+      "level": 3,
+      "list": "cleric",
+      "school": "necromancy",
+      "descriptors": [],
+      "source": "SRD 3.5, Spells, Blindness/Deafness",
+      "summary": "One living creature within medium range: Fortitude save or blinded for good.",
+      "use": {
+        "range": "medium",
+        "target": {
+          "kind": "creature",
+          "who": "enemy"
+        },
+        "element": "shadow",
+        "steps": [
+          {
+            "do": "effect",
+            "condition": "blinded",
+            "rounds": 14400,
+            "save": "fort_negates",
+            "living_only": true,
+            "skip_if": "blinded"
+          }
+        ]
+      },
+      "rulings": [
+        "Always blindness; deafness is not modeled.",
+        "Permanent: it lasts the rest of the fight. Between chapters the party is assumed to have it cured."
+      ]
+    },
+    "the_yellow_sign": {
+      "name": "The Yellow Sign",
+      "kind": "su",
+      "descriptors": [
+        "mind-affecting"
+      ],
+      "source": "Original (name and description are Product Identity); rules ours, built on SRD 3.5 (supernatural ability, save DC 10 + half HD + Cha modifier)",
+      "summary": "Every foe within 60 ft who can see the King: a Sanity check (1/1d6), and Will DC 21 or dazed for 1 round. Again after 1d4 rounds.",
+      "text": "{user} lifts the hem of the mantle, and the Sign is there, and it was always there.",
+      "use": {
+        "recharge": "1d4",
+        "target": {
+          "kind": "area",
+          "aim": "self",
+          "affects": "enemies",
+          "sight": true
+        },
+        "area": {
+          "radius_ft": 60
+        },
+        "dc": 21,
+        "element": "mind",
+        "steps": [
+          {
+            "do": "sanity",
+            "loss": "1/1d6"
+          },
+          {
+            "do": "effect",
+            "condition": "dazed",
+            "rounds": 1,
+            "save": "will_negates",
+            "skip_if": "dazed"
+          }
+        ]
+      },
+      "rulings": [
+        "A standard action. After a use it cannot be used again for 1d4 rounds.",
+        "Blinded heroes are spared."
+      ]
+    },
+    "the_second_act": {
+      "name": "The Second Act",
+      "kind": "su",
+      "descriptors": [
+        "mind-affecting"
+      ],
+      "source": "Original (name and description are Product Identity); rules ours, built on SRD 3.5 (confusion as the spell; save DC 10 + half HD + Cha modifier)",
+      "summary": "Once a day: every foe within 60 ft, Will DC 21 or confused for 1d4+1 rounds and loses 1d6 Sanity.",
+      "text": "{user} speaks the first line of the second act. Nobody who hears it remembers the words, only that they did not stop.",
+      "use": {
+        "uses_per_day": 1,
+        "target": {
+          "kind": "area",
+          "aim": "self",
+          "affects": "enemies"
+        },
+        "area": {
+          "radius_ft": 60
+        },
+        "dc": 21,
+        "element": "mind",
+        "steps": [
+          {
+            "do": "effect",
+            "condition": "confused",
+            "rounds": "1d4+1",
+            "save": "will_negates",
+            "skip_if": "confused"
+          },
+          {
+            "do": "sanity",
+            "loss": "1d6",
+            "if": "failed"
+          }
+        ]
+      },
+      "rulings": [
+        "A standard action, once per day.",
+        "Hearing is enough: blinded heroes are not spared.",
+        "Those already confused are not affected again."
+      ]
+    }
+  }
+}

@@ -1,0 +1,848 @@
+{
+  "_provenance": {
+    "source": "System Reference Document 3.5 (Open Game Content), Monsters. The cult acolyte, the herald and the King in Yellow are original NPCs built on SRD rules (marked \"original\": true); their names and descriptions are Product Identity, their rules are ours.",
+    "license_key": "srd35",
+    "verified": false,
+    "note": "Entries marked verified were checked line by line against the SRD; each one's notes say what was corrected. Descriptions and art must be original. 'hd' is Hit Dice (for effects that count them) and 'bab' the base attack bonus (for touch spells); 'dr', 'caster_level' and 'spellcasting' are read by Creature.apply_monster_data when a monster joins a battle."
+  },
+  "monsters": {
+    "cult_acolyte": {
+      "saves": {
+        "fort": 3,
+        "ref": 1,
+        "will": 4
+      },
+      "name": "Cult acolyte",
+      "type": "humanoid",
+      "subtypes": [
+        "human"
+      ],
+      "size": "medium",
+      "cr": 2,
+      "hp": 22,
+      "ac": 15,
+      "touch_ac": 11,
+      "flat_footed_ac": 14,
+      "reach_ft": 5,
+      "immune_to_crits": false,
+      "can_be_flanked": true,
+      "attacks": [
+        {
+          "name": "Sickle-knife",
+          "bonus": 5,
+          "damage": "1d6+1",
+          "threat_min": 20,
+          "crit_mult": 2,
+          "kind": "melee",
+          "reach_ft": 5
+        },
+        {
+          "name": "Light crossbow",
+          "bonus": 3,
+          "damage": "1d8",
+          "threat_min": 19,
+          "crit_mult": 2,
+          "kind": "crossbow",
+          "range_increment_ft": 80
+        }
+      ],
+      "abilities": {
+        "str": 13,
+        "dex": 12,
+        "con": 14,
+        "int": 10,
+        "wis": 11,
+        "cha": 12
+      },
+      "original": true,
+      "speed_ft": 30,
+      "initiative": 1,
+      "feats": []
+    },
+    "cloaker": {
+      "saves": {
+        "fort": 5,
+        "ref": 5,
+        "will": 7
+      },
+      "name": "Cloaker",
+      "type": "aberration",
+      "subtypes": [],
+      "size": "large",
+      "cr": 5,
+      "hp": 45,
+      "ac": 19,
+      "touch_ac": 12,
+      "flat_footed_ac": 16,
+      "reach_ft": 10,
+      "immune_to_crits": false,
+      "can_be_flanked": true,
+      "attacks": [
+        {
+          "name": "Tail slap",
+          "bonus": 8,
+          "damage": "1d6+5",
+          "threat_min": 20,
+          "crit_mult": 2,
+          "kind": "melee",
+          "reach_ft": 10
+        },
+        {
+          "name": "Bite",
+          "bonus": 3,
+          "damage": "1d4+2",
+          "threat_min": 20,
+          "crit_mult": 2,
+          "kind": "melee",
+          "reach_ft": 5,
+          "full_attack_only": true
+        }
+      ],
+      "abilities": {
+        "str": 21,
+        "dex": 16,
+        "con": 17,
+        "int": 14,
+        "wis": 15,
+        "cha": 15
+      },
+      "speed_ft": 10,
+      "fly_ft": 40,
+      "initiative": 7,
+      "feats": [
+        "alertness",
+        "combat_reflexes",
+        "improved_initiative"
+      ],
+      "special": [
+        "moan_fear",
+        "shadow_shift"
+      ],
+      "verified": true,
+      "verified_source": "SRD 3.5, Monsters, Cloaker (Open Game Content), checked 2026-12-13",
+      "notes": "Moan (fear) and shadow shift (obscure vision) are in the encounter build. Engulf, the other moans, dancing images and silent image are not yet.",
+      "hd": 6,
+      "bab": 4
+    },
+    "gibbering_mouther": {
+      "saves": {
+        "fort": 7,
+        "ref": 4,
+        "will": 5
+      },
+      "name": "Gibbering mouther",
+      "type": "aberration",
+      "subtypes": [],
+      "size": "medium",
+      "cr": 5,
+      "hp": 42,
+      "ac": 19,
+      "touch_ac": 11,
+      "flat_footed_ac": 18,
+      "reach_ft": 5,
+      "immune_to_crits": true,
+      "can_be_flanked": false,
+      "notes": "Amorphous: not subject to critical hits and cannot be flanked. Damage reduction 5/bludgeoning. Gibbering and spittle are in data/powers.json. Checked against the SRD: a bite deals 1 point (was 1d4); the full attack is 6 bites (was 1); Reflex is +4 (was +2, Lightning Reflexes); feats added. Not built: improved grab, blood drain, engulf, ground manipulation, swim speed.",
+      "attacks": [
+        {
+          "name": "Bite",
+          "bonus": 4,
+          "damage": "1",
+          "threat_min": 20,
+          "crit_mult": 2,
+          "kind": "melee",
+          "reach_ft": 5
+        },
+        {
+          "name": "Bite",
+          "bonus": 4,
+          "damage": "1",
+          "threat_min": 20,
+          "crit_mult": 2,
+          "kind": "melee",
+          "reach_ft": 5,
+          "full_attack_only": true
+        },
+        {
+          "name": "Bite",
+          "bonus": 4,
+          "damage": "1",
+          "threat_min": 20,
+          "crit_mult": 2,
+          "kind": "melee",
+          "reach_ft": 5,
+          "full_attack_only": true
+        },
+        {
+          "name": "Bite",
+          "bonus": 4,
+          "damage": "1",
+          "threat_min": 20,
+          "crit_mult": 2,
+          "kind": "melee",
+          "reach_ft": 5,
+          "full_attack_only": true
+        },
+        {
+          "name": "Bite",
+          "bonus": 4,
+          "damage": "1",
+          "threat_min": 20,
+          "crit_mult": 2,
+          "kind": "melee",
+          "reach_ft": 5,
+          "full_attack_only": true
+        },
+        {
+          "name": "Bite",
+          "bonus": 4,
+          "damage": "1",
+          "threat_min": 20,
+          "crit_mult": 2,
+          "kind": "melee",
+          "reach_ft": 5,
+          "full_attack_only": true
+        }
+      ],
+      "abilities": {
+        "str": 10,
+        "dex": 13,
+        "con": 22,
+        "int": 4,
+        "wis": 13,
+        "cha": 13
+      },
+      "speed_ft": 10,
+      "hd": 4,
+      "bab": 3,
+      "initiative": 1,
+      "feats": [
+        "lightning_reflexes",
+        "weapon_finesse"
+      ],
+      "special": [
+        "gibbering",
+        "spittle"
+      ],
+      "dr": {
+        "amount": 5,
+        "bypass": "bludgeoning"
+      },
+      "verified": true,
+      "verified_source": "SRD 3.5, Monsters (Open Game Content), checked 2026-12-13"
+    },
+    "chaos_beast": {
+      "saves": {
+        "fort": 7,
+        "ref": 7,
+        "will": 6
+      },
+      "name": "Chaos beast",
+      "type": "outsider",
+      "subtypes": [
+        "chaotic",
+        "extraplanar"
+      ],
+      "size": "medium",
+      "cr": 7,
+      "hp": 44,
+      "ac": 16,
+      "touch_ac": 11,
+      "flat_footed_ac": 15,
+      "reach_ft": 5,
+      "immune_to_crits": true,
+      "can_be_flanked": true,
+      "notes": "Immune to critical hits and transformation. Corporeal instability on each claw (Fort DC 15, living creatures). Checked against the SRD: AC is 16, touch 11, flat-footed 15 (was 16/13/13); Dexterity 13 and Reflex +7 (were 17 and +9); initiative +5 with Improved Initiative; the full attack is 2 claws (was 1); feats added. Not modeled: spell resistance 15 (the engine has no spell resistance yet).",
+      "attacks": [
+        {
+          "name": "Claw",
+          "bonus": 10,
+          "damage": "1d3+2",
+          "threat_min": 20,
+          "crit_mult": 2,
+          "kind": "melee",
+          "reach_ft": 5,
+          "on_hit": [
+            {
+              "do": "effect",
+              "condition": "corporeal_instability",
+              "rounds": 14400,
+              "save": "fort_negates",
+              "living_only": true
+            }
+          ],
+          "dc": 15
+        },
+        {
+          "name": "Claw",
+          "bonus": 10,
+          "damage": "1d3+2",
+          "threat_min": 20,
+          "crit_mult": 2,
+          "kind": "melee",
+          "reach_ft": 5,
+          "on_hit": [
+            {
+              "do": "effect",
+              "condition": "corporeal_instability",
+              "rounds": 14400,
+              "save": "fort_negates",
+              "living_only": true
+            }
+          ],
+          "dc": 15,
+          "full_attack_only": true
+        }
+      ],
+      "abilities": {
+        "str": 14,
+        "dex": 13,
+        "con": 13,
+        "int": 10,
+        "wis": 10,
+        "cha": 10
+      },
+      "speed_ft": 20,
+      "hd": 8,
+      "bab": 8,
+      "initiative": 5,
+      "feats": [
+        "dodge",
+        "improved_initiative",
+        "mobility"
+      ],
+      "verified": true,
+      "verified_source": "SRD 3.5, Monsters (Open Game Content), checked 2026-12-13"
+    },
+    "skum": {
+      "saves": {
+        "fort": 1,
+        "ref": 1,
+        "will": 3
+      },
+      "name": "Skum",
+      "type": "aberration",
+      "subtypes": [
+        "aquatic"
+      ],
+      "size": "medium",
+      "cr": 2,
+      "hp": 11,
+      "ac": 13,
+      "touch_ac": 11,
+      "flat_footed_ac": 12,
+      "reach_ft": 5,
+      "immune_to_crits": false,
+      "can_be_flanked": true,
+      "attacks": [
+        {
+          "name": "Bite",
+          "bonus": 5,
+          "damage": "2d6+4",
+          "threat_min": 20,
+          "crit_mult": 2,
+          "kind": "melee",
+          "reach_ft": 5
+        },
+        {
+          "name": "Claw",
+          "bonus": 0,
+          "damage": "1d4+2",
+          "threat_min": 20,
+          "crit_mult": 2,
+          "kind": "melee",
+          "reach_ft": 5,
+          "full_attack_only": true
+        },
+        {
+          "name": "Claw",
+          "bonus": 0,
+          "damage": "1d4+2",
+          "threat_min": 20,
+          "crit_mult": 2,
+          "kind": "melee",
+          "reach_ft": 5,
+          "full_attack_only": true
+        }
+      ],
+      "abilities": {
+        "str": 19,
+        "dex": 13,
+        "con": 13,
+        "int": 10,
+        "wis": 10,
+        "cha": 6
+      },
+      "speed_ft": 20,
+      "hd": 2,
+      "bab": 1,
+      "initiative": 1,
+      "feats": [
+        "alertness"
+      ],
+      "verified": true,
+      "verified_source": "SRD 3.5, Monsters (Open Game Content), checked 2026-12-13",
+      "notes": "Checked against the SRD: bite +5 for 2d6+4 (was +3, 2d6+2) with Strength 19 (was 15); the two claws (+0, 1d4+2) were missing from the full attack; Alertness added. Not built: rake (only while swimming), swim speed, amphibious."
+    },
+    "aboleth": {
+      "saves": {
+        "fort": 7,
+        "ref": 3,
+        "will": 11
+      },
+      "name": "Aboleth",
+      "type": "aberration",
+      "subtypes": [
+        "aquatic"
+      ],
+      "size": "huge",
+      "cr": 7,
+      "hp": 76,
+      "ac": 16,
+      "touch_ac": 9,
+      "flat_footed_ac": 15,
+      "reach_ft": 10,
+      "immune_to_crits": false,
+      "can_be_flanked": true,
+      "attacks": [
+        {
+          "name": "Tentacle",
+          "bonus": 12,
+          "damage": "1d6+8",
+          "threat_min": 20,
+          "crit_mult": 2,
+          "kind": "melee",
+          "reach_ft": 10
+        },
+        {
+          "name": "Tentacle",
+          "bonus": 12,
+          "damage": "1d6+8",
+          "threat_min": 20,
+          "crit_mult": 2,
+          "kind": "melee",
+          "reach_ft": 10,
+          "full_attack_only": true
+        },
+        {
+          "name": "Tentacle",
+          "bonus": 12,
+          "damage": "1d6+8",
+          "threat_min": 20,
+          "crit_mult": 2,
+          "kind": "melee",
+          "reach_ft": 10,
+          "full_attack_only": true
+        },
+        {
+          "name": "Tentacle",
+          "bonus": 12,
+          "damage": "1d6+8",
+          "threat_min": 20,
+          "crit_mult": 2,
+          "kind": "melee",
+          "reach_ft": 10,
+          "full_attack_only": true
+        }
+      ],
+      "abilities": {
+        "str": 26,
+        "dex": 12,
+        "con": 20,
+        "int": 15,
+        "wis": 17,
+        "cha": 17
+      },
+      "speed_ft": 10,
+      "hd": 8,
+      "bab": 6,
+      "caster_level": 16,
+      "initiative": 1,
+      "feats": [
+        "alertness",
+        "combat_casting",
+        "iron_will"
+      ],
+      "special": [
+        "enslave",
+        "hypnotic_pattern"
+      ],
+      "verified": true,
+      "verified_source": "SRD 3.5, Monsters (Open Game Content), checked 2026-12-13",
+      "notes": "Enslave (3/day) and hypnotic pattern (one of its at-will psionics, caster level 16) are in data/powers.json. Checked against the SRD: the full attack is 4 tentacles (was 1); feats added. Not built: slime (a transformation over 1d4+1 minutes that matters only after the fight), mucus cloud (works only underwater; the fight is on the shore), the illusion psionics (illusory wall, mirage arcana, persistent image, programmed image, project image, veil), swim speed."
+    },
+    "ghoul": {
+      "saves": {
+        "fort": 0,
+        "ref": 2,
+        "will": 5
+      },
+      "name": "Ghoul",
+      "type": "undead",
+      "subtypes": [],
+      "size": "medium",
+      "cr": 1,
+      "hp": 13,
+      "ac": 14,
+      "touch_ac": 12,
+      "flat_footed_ac": 12,
+      "reach_ft": 5,
+      "immune_to_crits": true,
+      "can_be_flanked": true,
+      "notes": "Undead: immune to critical hits, so immune to sneak attack. Paralysis on every natural attack: Fort DC 12 or paralyzed 1d4+1 rounds, elves immune. Checked against the SRD: the two claws (+0, 1d3 plus paralysis) were missing from the full attack; Multiattack added. Not built: ghoul fever (a disease with a 1-day incubation), +2 turn resistance.",
+      "attacks": [
+        {
+          "name": "Bite",
+          "bonus": 2,
+          "damage": "1d6+1",
+          "threat_min": 20,
+          "crit_mult": 2,
+          "kind": "melee",
+          "reach_ft": 5,
+          "on_hit": [
+            {
+              "do": "effect",
+              "condition": "paralyzed",
+              "rounds": "1d4+1",
+              "save": "fort_negates",
+              "immune_races": [
+                "elf"
+              ]
+            }
+          ],
+          "dc": 12
+        },
+        {
+          "name": "Claw",
+          "bonus": 0,
+          "damage": "1d3",
+          "threat_min": 20,
+          "crit_mult": 2,
+          "kind": "melee",
+          "reach_ft": 5,
+          "full_attack_only": true,
+          "on_hit": [
+            {
+              "do": "effect",
+              "condition": "paralyzed",
+              "rounds": "1d4+1",
+              "save": "fort_negates",
+              "immune_races": [
+                "elf"
+              ]
+            }
+          ],
+          "dc": 12
+        },
+        {
+          "name": "Claw",
+          "bonus": 0,
+          "damage": "1d3",
+          "threat_min": 20,
+          "crit_mult": 2,
+          "kind": "melee",
+          "reach_ft": 5,
+          "full_attack_only": true,
+          "on_hit": [
+            {
+              "do": "effect",
+              "condition": "paralyzed",
+              "rounds": "1d4+1",
+              "save": "fort_negates",
+              "immune_races": [
+                "elf"
+              ]
+            }
+          ],
+          "dc": 12
+        }
+      ],
+      "abilities": {
+        "str": 13,
+        "dex": 15,
+        "int": 13,
+        "wis": 14,
+        "cha": 12
+      },
+      "speed_ft": 30,
+      "hd": 2,
+      "bab": 1,
+      "initiative": 2,
+      "feats": [
+        "multiattack"
+      ],
+      "verified": true,
+      "verified_source": "SRD 3.5, Monsters (Open Game Content), checked 2026-12-13"
+    },
+    "ghast": {
+      "saves": {
+        "fort": 1,
+        "ref": 4,
+        "will": 6
+      },
+      "name": "Ghast",
+      "type": "undead",
+      "subtypes": [],
+      "size": "medium",
+      "cr": 3,
+      "hd": 4,
+      "bab": 2,
+      "hp": 29,
+      "ac": 17,
+      "touch_ac": 13,
+      "flat_footed_ac": 14,
+      "reach_ft": 5,
+      "immune_to_crits": true,
+      "can_be_flanked": true,
+      "attacks": [
+        {
+          "name": "Bite",
+          "bonus": 5,
+          "damage": "1d8+3",
+          "threat_min": 20,
+          "crit_mult": 2,
+          "kind": "melee",
+          "reach_ft": 5,
+          "on_hit": [
+            {
+              "do": "effect",
+              "condition": "paralyzed",
+              "rounds": "1d4+1",
+              "save": "fort_negates"
+            }
+          ],
+          "dc": 15
+        },
+        {
+          "name": "Claw",
+          "bonus": 3,
+          "damage": "1d4+1",
+          "threat_min": 20,
+          "crit_mult": 2,
+          "kind": "melee",
+          "reach_ft": 5,
+          "full_attack_only": true,
+          "on_hit": [
+            {
+              "do": "effect",
+              "condition": "paralyzed",
+              "rounds": "1d4+1",
+              "save": "fort_negates"
+            }
+          ],
+          "dc": 15
+        },
+        {
+          "name": "Claw",
+          "bonus": 3,
+          "damage": "1d4+1",
+          "threat_min": 20,
+          "crit_mult": 2,
+          "kind": "melee",
+          "reach_ft": 5,
+          "full_attack_only": true,
+          "on_hit": [
+            {
+              "do": "effect",
+              "condition": "paralyzed",
+              "rounds": "1d4+1",
+              "save": "fort_negates"
+            }
+          ],
+          "dc": 15
+        }
+      ],
+      "abilities": {
+        "str": 17,
+        "dex": 17,
+        "int": 13,
+        "wis": 14,
+        "cha": 16
+      },
+      "speed_ft": 30,
+      "initiative": 3,
+      "feats": [
+        "multiattack",
+        "toughness"
+      ],
+      "special": [
+        "stench"
+      ],
+      "verified": true,
+      "verified_source": "SRD 3.5, Monsters (Open Game Content), checked 2026-12-13 (Ghoul entry, ghast column)",
+      "notes": "Undead. Paralysis on every natural attack: Fort DC 15 or paralyzed 1d4+1 rounds; unlike a ghoul's, it works on elves. Stench (data/powers.json). The SRD prints touch AC 12 but its own breakdown (+3 Dex) gives 13, used here. Not built: ghoul fever, +2 turn resistance."
+    },
+    "herald": {
+      "saves": {
+        "fort": 7,
+        "ref": 2,
+        "will": 9
+      },
+      "name": "Herald of the Sign",
+      "type": "humanoid",
+      "subtypes": [
+        "human"
+      ],
+      "size": "medium",
+      "cr": 5,
+      "hd": 5,
+      "bab": 3,
+      "hp": 32,
+      "ac": 17,
+      "touch_ac": 10,
+      "flat_footed_ac": 17,
+      "reach_ft": 5,
+      "immune_to_crits": false,
+      "can_be_flanked": true,
+      "attacks": [
+        {
+          "name": "Heavy mace",
+          "bonus": 5,
+          "damage": "1d8+1",
+          "threat_min": 20,
+          "crit_mult": 2,
+          "kind": "melee",
+          "reach_ft": 5
+        },
+        {
+          "name": "Light crossbow",
+          "bonus": 3,
+          "damage": "1d8",
+          "threat_min": 19,
+          "crit_mult": 2,
+          "kind": "crossbow",
+          "range_increment_ft": 80
+        }
+      ],
+      "abilities": {
+        "str": 13,
+        "dex": 10,
+        "con": 14,
+        "int": 8,
+        "wis": 16,
+        "cha": 12
+      },
+      "speed_ft": 30,
+      "initiative": 4,
+      "feats": [
+        "improved_initiative",
+        "combat_casting",
+        "iron_will"
+      ],
+      "spellcasting": {
+        "class": "cleric",
+        "caster_level": 5,
+        "ability": "wis",
+        "dc_bonus": 1,
+        "concentration": 10,
+        "domains": [
+          "madness",
+          "evil"
+        ],
+        "prepared": {
+          "1": [
+            "command",
+            "command",
+            "command",
+            "doom"
+          ],
+          "2": [
+            "cleric_hold_person",
+            "cleric_hold_person",
+            "touch_of_madness"
+          ],
+          "3": [
+            "blindness_deafness",
+            "blindness_deafness"
+          ]
+        },
+        "not_run": "Orisons (guidance, resistance, virtue, detect magic, light); 1st-level domain slot: random action; 2nd: silence; 3rd-level domain slot: rage."
+      },
+      "original": true,
+      "description": "A captain of the cult in a robe edged with yellow, the Sign stitched over the heart. Heralds carry the King's word ahead of him and do not raise their voices.",
+      "notes": "Ours, built on SRD rules as a 5th-level human cleric (PC class, so CR 5) with the Madness and Evil domains and the elite array (Str 13, Dex 10, Con 14, Int 8, Wis 15+1 at 4th, Cha 12). Madness gives an Insanity score of 2: spells use Wis 18 (+4, so save DC 14 + spell level), saves use Wis 14. hp 5d8+10 = 32. Gear within NPC wealth: +1 chain shirt, heavy steel shield, masterwork heavy mace, light crossbow, cloak of resistance +1 (AC 17: +5 armor, +2 shield; touch 10; flat-footed 17). BAB +3: mace +5 (1d8+1), crossbow +3 (1d8, 19-20). Saves: Fort +7, Ref +2, Will +9 (Iron Will, cloak). Concentration +10 (+14 casting defensively with Combat Casting). Spells it casts in a fight: command (halt), doom, hold person, touch of madness, blindness/deafness."
+    },
+    "king_in_yellow": {
+      "saves": {
+        "fort": 13,
+        "ref": 12,
+        "will": 14
+      },
+      "name": "The King in Yellow",
+      "type": "outsider",
+      "subtypes": [
+        "chaotic",
+        "evil",
+        "extraplanar"
+      ],
+      "size": "large",
+      "cr": 12,
+      "hd": 13,
+      "bab": 13,
+      "hp": 123,
+      "ac": 25,
+      "touch_ac": 11,
+      "flat_footed_ac": 23,
+      "reach_ft": 10,
+      "immune_to_crits": false,
+      "can_be_flanked": true,
+      "attacks": [
+        {
+          "name": "Tatters",
+          "bonus": 18,
+          "damage": "1d8+6",
+          "threat_min": 20,
+          "crit_mult": 2,
+          "kind": "melee",
+          "reach_ft": 10,
+          "on_hit": [
+            {
+              "do": "sanity",
+              "loss": "0/1d3"
+            }
+          ]
+        },
+        {
+          "name": "Tatters",
+          "bonus": 18,
+          "damage": "1d8+6",
+          "threat_min": 20,
+          "crit_mult": 2,
+          "kind": "melee",
+          "reach_ft": 10,
+          "on_hit": [
+            {
+              "do": "sanity",
+              "loss": "0/1d3"
+            }
+          ],
+          "full_attack_only": true
+        }
+      ],
+      "abilities": {
+        "str": 22,
+        "dex": 14,
+        "con": 20,
+        "int": 16,
+        "wis": 18,
+        "cha": 20
+      },
+      "speed_ft": 30,
+      "initiative": 6,
+      "feats": [
+        "alertness",
+        "combat_reflexes",
+        "improved_initiative",
+        "iron_will",
+        "lightning_reflexes"
+      ],
+      "special": [
+        "the_yellow_sign",
+        "the_second_act"
+      ],
+      "original": true,
+      "description": "Taller than the masquers, in a mantle of yellow tatters that move when nothing else does. The pale mask is not a mask.",
+      "notes": "Ours, built on the SRD's rules for outsiders. Large outsider, 13 HD (d8): 13d8+65 = 123 hp; BAB +13, good Fort, Ref and Will (+8 base); 5 feats (1 + 1 per 3 HD). Str 22, Dex 14, Con 20, Int 16, Wis 18, Cha 20. AC 25 (-1 size, +2 Dex, +14 natural), touch 11, flat-footed 23. Two tatters +18 melee (1d8+6, reach 10 ft; BAB 13 + Str 6 - 1 size), each hit costs the target a Sanity check (0/1d3). Saves Fort +13, Ref +12 (Lightning Reflexes), Will +14 (Iron Will). Initiative +6. Special-ability DC 21 (10 + half HD + Cha). CR 12 by comparison with SRD outsiders of 12-14 HD (barbed devil 11, glabrezu 13, ice devil 13): weaker in defense (no damage reduction, spell resistance or immunities) but with two mind-affecting area powers. Darkvision 60 ft is not modeled."
+    }
+  }
+}
