@@ -14,12 +14,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
       - name: Install Godot 4.8
         run: |
           set -euo pipefail
           version=4.8-stable
           curl -fsSL --retry 3 "https://github.com/godotengine/godot-builds/releases/download/${version}/Godot_v${version}_linux.x86_64.zip" -o /tmp/godot.zip
+          echo "df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893  /tmp/godot.zip" | sha256sum --check --strict -
           unzip -q /tmp/godot.zip -d /tmp/godot
           # Later steps get it through GITHUB_ENV; a PATH change would only
           # take effect after this step ends.
