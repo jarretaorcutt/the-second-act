@@ -19,3 +19,6 @@ build/
 
 # Pictures from --omencheck
 screenshots/omens/
+
+# Sounds rendered for the web build by tools/build_web.sh
+game/audio/baked/

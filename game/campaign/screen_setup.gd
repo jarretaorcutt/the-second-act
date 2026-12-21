@@ -94,5 +94,7 @@ static func place_main_window(fullscreen: bool) -> void:
 		if DisplayServer.window_get_current_screen() != want:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 			DisplayServer.window_set_current_screen(want)
-	if fullscreen:
+	# A browser only allows full screen after a click or key press, so the web
+	# build starts in the page and leaves full screen to F11.
+	if fullscreen and not OS.has_feature("web"):
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)

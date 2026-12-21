@@ -14,6 +14,7 @@ var muted := false
 var _tasks: Dictionary = {}
 var _mutex := Mutex.new()
 var _pending: Dictionary = {}
+var _queue: Array = []
 var _voices: Array[AudioStreamPlayer3D] = []
 var _flat: Array[AudioStreamPlayer] = []
 var _next := 0
@@ -51,9 +52,32 @@ func _ready() -> void:
 		a.volume_db = -60.0
 		add_child(a)
 		_amb.append(a)
+	if OS.has_feature("web"):
+		# The browser build is single-threaded and too slow to synthesize the
+		# sounds while playing, so tools/build_web.sh renders them ahead of time
+		# into res://audio/baked/. Any cue missing there renders a cue a frame.
+		for cue in recipes:
+			var baked := _baked(String(cue))
+			if baked.is_empty():
+				_queue.append(cue)
+			else:
+				_pending[cue] = baked
+		set_process(not _queue.is_empty())
+		return
+	set_process(false)
 	for cue in recipes:
 		var id := WorkerThreadPool.add_task(_render_cue.bind(String(cue)), false, "sound " + String(cue))
 		_tasks[cue] = id
+
+
+func _process(_delta: float) -> void:
+	while not _queue.is_empty():
+		var cue := String(_queue.pop_front())
+		if streams.has(cue) or _pending.has(cue):
+			continue
+		_render_cue(cue)
+		return
+	set_process(false)
 
 
 func _exit_tree() -> void:
@@ -86,10 +110,28 @@ func _make_buses() -> void:
 			AudioServer.add_bus_effect(i, lp)
 
 
+## The takes of one cue rendered at build time (web build only), or [] if any
+## is missing.
+func _baked(cue: String) -> Array:
+	var r: Dictionary = recipes[cue]
+	var n := maxi(1, int(r.get("variants", 1)))
+	var out: Array = []
+	for v in n:
+		var path := "res://audio/baked/%s.ogg" % (cue if n == 1 else "%s_%d" % [cue, v + 1])
+		if not ResourceLoader.exists(path):
+			return []
+		var s := load(path) as AudioStreamOggVorbis
+		if s == null:
+			return []
+		s.loop = bool(r.get("loop", false))
+		out.append(s)
+	return out
+
+
 ## Renders every take of one cue (runs on a worker thread).
 func _render_cue(cue: String) -> void:
 	var r: Dictionary = recipes[cue]
-	var takes: Array[AudioStreamWAV] = []
+	var takes: Array = []
 	for v in maxi(1, int(r.get("variants", 1))):
 		takes.append(Synth.to_stream(Synth.render(r, v), bool(r.get("loop", false))))
 	_mutex.lock()
@@ -126,7 +168,7 @@ func is_ready() -> bool:
 	return n >= recipes.size()
 
 
-func _pick(cue: String) -> AudioStreamWAV:
+func _pick(cue: String) -> AudioStream:
 	var takes := _takes(cue)
 	if takes.is_empty():
 		return null

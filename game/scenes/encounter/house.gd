@@ -680,6 +680,7 @@ func _build_lights() -> void:
 	env.volumetric_fog_density = 0.03
 	env.volumetric_fog_albedo = Color(0.6, 0.55, 0.55)
 	env.volumetric_fog_length = 30.0
+	_fallback_fog()
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
@@ -820,6 +821,22 @@ func _build_set(layout: Array, s: Dictionary) -> void:
 	_build_set_lights(s)
 
 
+## Volumetric fog only exists in Forward+. The browser build runs on the
+## Compatibility renderer, so it gets ordinary depth fog in the same colour.
+static func _has_volumetric_fog() -> bool:
+	return RenderingServer.get_current_rendering_method() == "forward_plus"
+
+
+func _fallback_fog() -> void:
+	if _has_volumetric_fog():
+		return
+	env.fog_mode = Environment.FOG_MODE_EXPONENTIAL
+	env.fog_light_color = env.volumetric_fog_albedo.darkened(0.55)
+	env.fog_density = env.volumetric_fog_density * 0.6
+	env.fog_sky_affect = 0.0
+	env.fog_enabled = false
+
+
 func _build_set_lights(s: Dictionary) -> void:
 	env = Environment.new()
 	env.background_mode = Environment.BG_COLOR
@@ -835,6 +852,7 @@ func _build_set_lights(s: Dictionary) -> void:
 	env.volumetric_fog_density = float(s.get("fog", 0.03))
 	env.volumetric_fog_albedo = _vec_color(s.get("fog_color"), Color(0.6, 0.55, 0.55))
 	env.volumetric_fog_length = 30.0
+	_fallback_fog()
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
@@ -1233,6 +1251,8 @@ func _set_mode(m: Mode) -> void:
 	overlay.visible = m == Mode.TACTICAL or (m == Mode.FIRST_PERSON and not classic)
 	overlay_mat.no_depth_test = m != Mode.FIRST_PERSON
 	env.volumetric_fog_enabled = m == Mode.FIRST_PERSON
+	if not _has_volumetric_fog():
+		env.fog_enabled = m == Mode.FIRST_PERSON
 	if atmosphere != null:
 		atmosphere.set_eyes(m == Mode.FIRST_PERSON)
 	if post_material != null:

@@ -18,7 +18,9 @@ extends Control
 const RENDER := Vector2(960, 540)
 const ENCOUNTER_SCENE := "res://scenes/encounter/house.tscn"
 const PASS_THROUGH := ["--demo", "--trailer", "--screenshot", "--showcase", "--shots", "--encounter", "--export-sounds", "--autoplay"]
-const MENU := ["New campaign", "Continue", "Chapters", "Screens", "Quit"]
+const MENU_ALL := ["New campaign", "Continue", "Chapters", "Screens", "Quit"]
+## The browser build has no Quit: a web page cannot close its own tab.
+var MENU: Array = MENU_ALL.filter(func(item: String) -> bool: return item != "Quit" or not OS.has_feature("web"))
 
 var font: FontFile
 var font_big: FontFile
