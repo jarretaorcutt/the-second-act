@@ -125,6 +125,22 @@ static func save() -> void:
 	f.store_string(JSON.stringify({"chapter": chapter, "sanity": sanity, "screen": screen, "record": record}, "  "))
 
 
+## The game was called "The Second Act (working title)" until v0.1.0-demo, and
+## Godot names the save folder after the game, so a save made before the rename
+## sits in a sibling folder. Copy it (and the screen layout) across once; the
+## old folder is left alone.
+const OLD_NAME := "The Second Act (working title)"
+static func carry_over_old_save(here: String = OS.get_user_data_dir()) -> void:
+	var old := here.get_base_dir().path_join(OLD_NAME)
+	if old == here or not DirAccess.dir_exists_absolute(old):
+		return
+	for file in ["campaign.json", "settings.cfg"]:
+		var to := here.path_join(file)
+		var from := old.path_join(file)
+		if not FileAccess.file_exists(to) and FileAccess.file_exists(from):
+			DirAccess.copy_absolute(from, to)
+
+
 static func has_save() -> bool:
 	return FileAccess.file_exists(save_path)
 

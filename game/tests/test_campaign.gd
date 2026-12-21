@@ -134,3 +134,27 @@ func test_campaign_carries_sanity_and_brings_back_the_dead() -> void:
 	Campaign.screen = "title"
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(Campaign.save_path))
 	Campaign.save_path = Campaign.SAVE_PATH
+
+
+func test_save_from_before_the_rename_carries_over() -> void:
+	var root := OS.get_user_data_dir().path_join("_carry_over_test")
+	var here := root.path_join("The Second Act")
+	var old := root.path_join(Campaign.OLD_NAME)
+	DirAccess.make_dir_recursive_absolute(here)
+	DirAccess.make_dir_recursive_absolute(old)
+	for file in ["campaign.json", "settings.cfg"]:
+		var f := FileAccess.open(old.path_join(file), FileAccess.WRITE)
+		f.store_string("old " + file)
+		f.close()
+	var kept := FileAccess.open(here.path_join("settings.cfg"), FileAccess.WRITE)
+	kept.store_string("new settings")
+	kept.close()
+	Campaign.carry_over_old_save(here)
+	eq(FileAccess.get_file_as_string(here.path_join("campaign.json")), "old campaign.json", "the old save is copied across")
+	eq(FileAccess.get_file_as_string(here.path_join("settings.cfg")), "new settings", "a newer file is never overwritten")
+	check(FileAccess.file_exists(old.path_join("campaign.json")), "the old folder is left alone")
+	for dir in [here, old]:
+		for file in ["campaign.json", "settings.cfg"]:
+			DirAccess.remove_absolute(dir.path_join(file))
+		DirAccess.remove_absolute(dir)
+	DirAccess.remove_absolute(root)

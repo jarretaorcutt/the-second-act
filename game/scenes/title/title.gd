@@ -57,6 +57,7 @@ var vs := RENDER
 
 
 func _ready() -> void:
+	Campaign.carry_over_old_save()
 	var args := OS.get_cmdline_user_args()
 	for a in args:
 		if PASS_THROUGH.has(a):

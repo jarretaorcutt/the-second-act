@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="The Second Act (working title)"
+config/name="The Second Act"
 config/description="Vertical slice: 10th-level 3.5-style rules, eldritch horror, three views of one world."
 run/main_scene="res://scenes/title/title.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")

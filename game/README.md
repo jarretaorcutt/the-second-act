@@ -1,4 +1,4 @@
-# The Second Act (working title): technical foundation
+# The Second Act: technical foundation
 
 Godot 4.8, Forward+ renderer, statically typed GDScript. The rules engine is
 separate from rendering, deterministic (seeded dice), and reads its numbers from
