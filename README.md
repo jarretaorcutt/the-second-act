@@ -5,10 +5,10 @@ second act the audience stops breathing.**
 
 [![The Second Act: the King in Yellow on the shore, behind a red theatre curtain](screenshots/title.png)](https://github.com/jarretaorcutt/the-second-act/releases/tag/v0.1.0-demo)
 
-A free, turn-based horror game for Windows. Three investigators follow the play
+A free, turn-based horror game for Windows and the browser. Three investigators follow the play
 from a Manhattan theatre to the lost city of Carcosa.
 
-### [Download for Windows](https://github.com/jarretaorcutt/the-second-act/releases/download/v0.1.0-demo/TheSecondAct-demo-windows.zip) &nbsp;·&nbsp; [Watch the one-minute video](https://github.com/jarretaorcutt/the-second-act/releases/download/v0.1.0-demo/the-second-act-release-landscape.mp4)
+### [Play in your browser](https://the-second-act.netlify.app/play/) &nbsp;·&nbsp; [Download for Windows](https://github.com/jarretaorcutt/the-second-act/releases/download/v0.1.0-demo/TheSecondAct-demo-windows.zip) &nbsp;·&nbsp; [Watch the one-minute video](https://github.com/jarretaorcutt/the-second-act/releases/download/v0.1.0-demo/the-second-act-release-landscape.mp4)
 
 1. Download the zip and unzip it anywhere.
 2. Open the folder and run `TheSecondAct.exe`.
@@ -16,6 +16,10 @@ from a Manhattan theatre to the lost city of Carcosa.
    **Run anyway**.
 
 You play with the mouse and the space bar. It needs 64-bit Windows 10 or 11.
+
+The browser version needs nothing installed and runs best in desktop Chrome, Edge or
+Firefox. Its saves stay in that browser. The game's website is
+[the-second-act.netlify.app](https://the-second-act.netlify.app).
 
 ## What you get
 
