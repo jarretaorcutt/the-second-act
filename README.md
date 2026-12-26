@@ -70,6 +70,8 @@ Carcosa.
 It wasn't one prompt. It took setup, the right tools, and many rounds of direction
 and testing. **[See the process, the models and the tools](docs/HOW_IT_WAS_MADE.md)**.
 
+If you’re directing your own AI-assisted project, I offer [private AI tutoring and consulting](https://jarretaorcutt.github.io/ai-tutoring/). You can also explore my [TMCC AI classes in Reno and online](https://jarretaorcutt.github.io/ai-classes/).
+
 To build the game or read the code, see [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)
 (it gives away the monsters).
 
