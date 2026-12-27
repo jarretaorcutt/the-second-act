@@ -8,7 +8,7 @@ second act the audience stops breathing.**
 A free, turn-based horror game for Windows and the browser. Three investigators follow the play
 from a Manhattan theatre to the lost city of Carcosa.
 
-### [Play in your browser](https://the-second-act.netlify.app/play/) &nbsp;·&nbsp; [Download for Windows](https://github.com/jarretaorcutt/the-second-act/releases/download/v0.1.0-demo/TheSecondAct-demo-windows.zip) &nbsp;·&nbsp; [Watch the one-minute video](https://github.com/jarretaorcutt/the-second-act/releases/download/v0.1.0-demo/the-second-act-release-landscape.mp4)
+### [Play in your browser](https://jarretaorcutt.github.io/the-second-act/play/) &nbsp;·&nbsp; [Download for Windows](https://github.com/jarretaorcutt/the-second-act/releases/download/v0.1.0-demo/TheSecondAct-demo-windows.zip) &nbsp;·&nbsp; [Watch the one-minute video](https://github.com/jarretaorcutt/the-second-act/releases/download/v0.1.0-demo/the-second-act-release-landscape.mp4)
 
 1. Download the zip and unzip it anywhere.
 2. Open the folder and run `TheSecondAct.exe`.
@@ -19,7 +19,7 @@ You play with the mouse and the space bar. It needs 64-bit Windows 10 or 11.
 
 The browser version needs nothing installed and runs best in desktop Chrome, Edge or
 Firefox. Its saves stay in that browser. The game's website is
-[the-second-act.netlify.app](https://the-second-act.netlify.app).
+[jarretaorcutt.github.io/the-second-act](https://jarretaorcutt.github.io/the-second-act/).
 
 ## What you get
 
