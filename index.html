@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Second Act: a free King in Yellow horror game</title>
+<meta name="description" content="A free, turn-based horror game. Three investigators follow a cursed play from a 1920 Manhattan theatre to the lost city of Carcosa. Play it in your browser or download it for Windows.">
+<link rel="canonical" href="https://jarretaorcutt.github.io/the-second-act/">
+<link rel="icon" type="image/png" sizes="32x32" href="/the-second-act/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/the-second-act/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Second Act">
+<meta property="og:description" content="A free, turn-based King in Yellow horror game. Play in your browser or on Windows.">
+<meta property="og:url" content="https://jarretaorcutt.github.io/the-second-act/">
+<meta property="og:image" content="https://jarretaorcutt.github.io/the-second-act/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "The Second Act",
+  "description": "A free, turn-based horror game adapted from Robert W. Chambers' The King in Yellow (1895).",
+  "url": "https://jarretaorcutt.github.io/the-second-act/",
+  "image": "https://jarretaorcutt.github.io/the-second-act/img/og.jpg",
+  "genre": ["Horror", "Turn-based strategy", "Role-playing"],
+  "gamePlatform": ["Web browser", "Windows"],
+  "operatingSystem": "Windows 10, Windows 11",
+  "applicationCategory": "Game",
+  "isAccessibleForFree": true,
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "author": {"@type": "Person", "name": "Jarret Orcutt", "url": "https://github.com/jarretaorcutt"},
+  "codeRepository": "https://github.com/jarretaorcutt/the-second-act"
+}
+</script>
+<style>
+  :root {
+    --void: #0b0a10;
+    --ink: #15121c;
+    --panel: #1c1824;
+    --line: #34293d;
+    --bone: #e9e1cf;
+    --dim: #a79f92;
+    --yellow: #e8c547;
+    --yellow-deep: #b8931f;
+    --curtain: #6e1420;
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--void); color: var(--bone); }
+  body {
+    margin: 0;
+    font: 17px/1.6 Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--yellow); }
+  a:focus-visible, .btn:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+  img { display: block; max-width: 100%; height: auto; image-rendering: pixelated; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: min(92vh, 860px);
+    display: grid;
+    align-items: end;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero > img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover; object-position: center top;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      linear-gradient(to top, var(--void) 3%, rgba(11,10,16,.85) 26%, rgba(11,10,16,0) 55%),
+      linear-gradient(to right, rgba(110,20,32,.35), transparent 30%, transparent 70%, rgba(110,20,32,.35));
+  }
+  .hero .wrap { position: relative; z-index: 1; padding-bottom: 56px; width: 100%; }
+  .kicker {
+    font: 600 13px/1.2 ui-monospace, "Cascadia Mono", Consolas, monospace;
+    letter-spacing: .18em; text-transform: uppercase; color: var(--yellow);
+    margin: 0 0 14px;
+  }
+  h1 {
+    font-weight: 400; font-size: clamp(48px, 9vw, 104px); line-height: .95;
+    margin: 0 0 18px; letter-spacing: -.01em;
+  }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .lede { font-size: clamp(18px, 2.2vw, 22px); max-width: 640px; margin: 0 0 30px; color: #f3ecdc; }
+  .lede em { color: var(--yellow); font-style: italic; }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 22px; border-radius: 4px; text-decoration: none;
+    font: 600 16px/1.1 system-ui, "Segoe UI", sans-serif; letter-spacing: .01em;
+    border: 1px solid var(--yellow); transition: background .15s, color .15s, transform .15s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.primary { background: var(--yellow); color: #1a1405; }
+  .btn.primary:hover { background: #f3d462; }
+  .btn.ghost { color: var(--bone); border-color: rgba(233,225,207,.45); background: rgba(11,10,16,.55); }
+  .btn.ghost:hover { border-color: var(--yellow); color: var(--yellow); }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .fine { font: 14px/1.5 system-ui, "Segoe UI", sans-serif; color: var(--dim); margin: 16px 0 0; }
+
+  /* Sections */
+  section { padding: 88px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-weight: 400; font-size: clamp(30px, 4vw, 42px); line-height: 1.1; margin: 0 0 14px; }
+  .sub { color: var(--dim); max-width: 620px; margin: 0 0 40px; }
+
+  .ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .way {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+    padding: 26px; display: flex; flex-direction: column;
+  }
+  .way h3 { font-weight: 400; font-size: 24px; margin: 0 0 6px; }
+  .way p { margin: 0 0 20px; color: #cfc6b5; font-size: 16px; }
+  .way ul { margin: 0 0 22px; padding-left: 18px; color: var(--dim); font: 14px/1.6 system-ui, "Segoe UI", sans-serif; }
+  .way .btn { margin-top: auto; align-self: flex-start; }
+  .way.lead { border-color: var(--yellow-deep); box-shadow: 0 0 0 1px rgba(232,197,71,.18) inset; }
+
+  .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 40px; list-style: none; padding: 0; margin: 0 0 48px; }
+  .features li { padding-left: 22px; position: relative; color: #d9d0bf; }
+  .features li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; background: var(--yellow); transform: rotate(45deg); }
+  .features b { color: var(--bone); font-weight: 600; }
+
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .gallery figure { margin: 0; background: var(--ink); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+  .gallery figcaption { font: 13px/1.4 system-ui, "Segoe UI", sans-serif; color: var(--dim); padding: 9px 12px; }
+
+  .made { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: start; }
+  .models { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  .models li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font: 15px/1.4 system-ui, "Segoe UI", sans-serif; }
+  .models span:last-child { color: var(--dim); text-align: right; }
+
+  footer { padding: 40px 0 56px; color: var(--dim); font: 14px/1.6 system-ui, "Segoe UI", sans-serif; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; }
+  footer a { color: var(--bone); }
+
+  @media (max-width: 700px) {
+    .hero { min-height: 0; display: block; }
+    .hero > img { position: static; width: 100%; height: auto; }
+    .hero::after { display: none; }
+    .hero .wrap { padding-top: 28px; padding-bottom: 44px; }
+  }
+  @media (max-width: 860px) {
+    .ways, .gallery { grid-template-columns: 1fr; }
+    .features, .made { grid-template-columns: 1fr; }
+    section { padding: 64px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img src="/the-second-act/img/title.webp" width="1280" height="720" alt="The King in Yellow on a dark shore, framed by a red theatre curtain">
+  <div class="wrap">
+    <p class="kicker">Free horror game &middot; Early demo</p>
+    <h1 class="sr">The Second Act</h1>
+    <p class="lede">New York, 1920. A play called <em>The King in Yellow</em> opens, and somewhere in the second act the audience stops breathing.</p>
+    <div class="actions">
+      <a class="btn primary" href="/the-second-act/play/">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        Play in your browser
+      </a>
+      <a class="btn ghost" href="https://github.com/jarretaorcutt/the-second-act/releases/download/v0.1.0-demo/TheSecondAct-demo-windows.zip">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zm0 13 7.5 1.1v-7H3zm8.4 1.2L21 21v-8.4h-9.6zm0-15.4v7.2H21V3z"/></svg>
+        Download for Windows
+      </a>
+      <a class="btn ghost" href="https://github.com/jarretaorcutt/the-second-act">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5"/></svg>
+        Source on GitHub
+      </a>
+    </div>
+    <p class="fine">Free. Six chapters. Plays with the mouse and the space bar.</p>
+  </div>
+</header>
+
+<main>
+  <section id="play">
+    <div class="wrap">
+      <h2>Three ways in</h2>
+      <p class="sub">The same game in each. The browser version is the quickest way to try it; the Windows version looks best and runs fastest.</p>
+      <div class="ways">
+        <div class="way lead">
+          <h3>In your browser</h3>
+          <p>Nothing to install. Opens in a new page and saves your campaign in the browser.</p>
+          <ul>
+            <li>A desktop or laptop with Chrome, Edge or Firefox</li>
+            <li>Needs WebGL 2; not made for phones</li>
+            <li>A lighter look than Windows: no volumetric fog</li>
+          </ul>
+          <a class="btn primary" href="/the-second-act/play/">Play now</a>
+        </div>
+        <div class="way">
+          <h3>On Windows</h3>
+          <p>Unzip it anywhere and run <code>TheSecondAct.exe</code>. No install or admin rights.</p>
+          <ul>
+            <li>64-bit Windows 10 or 11</li>
+            <li>Not code-signed: if Windows warns you, click <b>More info</b>, then <b>Run anyway</b></li>
+            <li>Supports a second monitor for the world view</li>
+          </ul>
+          <a class="btn ghost" href="https://github.com/jarretaorcutt/the-second-act/releases/download/v0.1.0-demo/TheSecondAct-demo-windows.zip">Download the zip</a>
+        </div>
+        <div class="way">
+          <h3>From the source</h3>
+          <p>The whole game is on GitHub: Godot 4.8 and GDScript, with the art and sound made in code.</p>
+          <ul>
+            <li>Build notes in docs/DEVELOPMENT.md (it gives away the monsters)</li>
+            <li>Report bugs on the Issues page</li>
+          </ul>
+          <a class="btn ghost" href="https://github.com/jarretaorcutt/the-second-act">View the repository</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="game">
+    <div class="wrap">
+      <h2>From a Manhattan theatre to Carcosa</h2>
+      <p class="sub">Three investigators follow the play through six chapters, adapted from Robert W. Chambers' <i>The King in Yellow</i> (1895).</p>
+      <ul class="features">
+        <li><b>Six chapters</b>, each with its own place, monsters and secret</li>
+        <li><b>Three views of every fight:</b> through a hero's eyes, on a game board, or on an old map</li>
+        <li><b>Sanity that carries over</b> from one chapter to the next</li>
+        <li><b>A blessing to choose</b> before each fight, and cursed objects to shut off in it</li>
+      </ul>
+      <div class="gallery">
+        <figure><img src="/the-second-act/img/the_house_1_explore.webp" width="1280" height="720" loading="lazy" alt="Exploring the theatre where the play opens"><figcaption>The House: inside the theatre</figcaption></figure>
+        <figure><img src="/the-second-act/img/the_court_of_the_dragon_1_explore.webp" width="1280" height="720" loading="lazy" alt="A dim church interior with lecterns"><figcaption>The Court of the Dragon</figcaption></figure>
+        <figure><img src="/the-second-act/img/carcosa_1_explore.webp" width="1280" height="720" loading="lazy" alt="The towers of Carcosa under a sick sky"><figcaption>Carcosa</figcaption></figure>
+        <figure><img src="/the-second-act/img/the_churchyard_4_board_fight.webp" width="1280" height="720" loading="lazy" alt="A turn-based fight on the game board in a churchyard"><figcaption>A fight on the board</figcaption></figure>
+        <figure><img src="/the-second-act/img/the_lake_of_hali_6_first_person.webp" width="1280" height="720" loading="lazy" alt="First-person view by the Lake of Hali"><figcaption>Through a hero's eyes</figcaption></figure>
+        <figure><img src="/the-second-act/img/carcosa_5_map.webp" width="1280" height="720" loading="lazy" alt="The same fight drawn on an old map"><figcaption>The old map view</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="made">
+    <div class="wrap made">
+      <div>
+        <h2>How it was made</h2>
+        <p><b>Built and directed by Jarret Orcutt</b>, using frontier AI models from two companies. It wasn't one prompt: it took setup, the right tools, and many rounds of direction and testing.</p>
+        <p><a href="https://github.com/jarretaorcutt/the-second-act/blob/main/docs/HOW_IT_WAS_MADE.md">Read the process, the models and the tools</a> &middot; <a href="https://youtu.be/5qMCtiCXiz8">Watch the one-minute video</a></p>
+      </div>
+      <ul class="models">
+        <li><span>Claude Opus 5.5</span><span>Anthropic</span></li>
+        <li><span>Claude Fable 5.2</span><span>Anthropic</span></li>
+        <li><span>GPT-6.3 Astra</span><span>OpenAI</span></li>
+        <li><span>Godot 4.8, GDScript</span><span>Engine</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>The story draws on Robert W. Chambers' <i>The King in Yellow</i> and Ambrose Bierce's Carcosa tales, in the public domain. Rules from the SRD 3.5 under the <a href="https://github.com/jarretaorcutt/the-second-act/tree/main/licenses">Open Game License 1.0a</a>.</span>
+    <span><a href="https://github.com/jarretaorcutt/the-second-act/issues">Report a bug</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

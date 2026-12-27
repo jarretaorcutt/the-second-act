@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jarretaorcutt.github.io/the-second-act/sitemap.xml
